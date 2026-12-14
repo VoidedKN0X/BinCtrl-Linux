@@ -125,7 +125,7 @@ impl Window {
     /// Builds the first screen (and the lock screen over it when the app lock is on).
     pub fn start(&self) {
         // For tests on a device: BINCTRL_IMPORT=export.json applies a backup (as Restore does, without asking).
-        if let Some(text) = std::env::var("BINCTRL_IMPORT").ok().and_then(|f| std::fs::read_to_string(f).ok()) {
+        if let Some(text) = hook!("BINCTRL_IMPORT").ok().and_then(|f| std::fs::read_to_string(f).ok()) {
             if let Ok(e) = crate::data::backup::parse(&text) {
                 crate::data::addresses::update(|d| crate::data::backup::apply_addresses(d, &e));
                 let p = crate::data::prefs::update(|p| crate::data::backup::apply_settings(p, &e.settings));

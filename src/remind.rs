@@ -254,7 +254,7 @@ pub fn on_wake(trigger: ntfyctrl::Trigger, work: ntfyctrl::Work) {
 /// Reminders are on for at least one address and one time.
 pub fn wanted() -> bool {
     let p = prefs::load();
-    (p.remind_evening || p.remind_morning) && addresses::get().list.iter().any(|a| a.remind)
+    p.background && (p.remind_evening || p.remind_morning) && addresses::get().list.iter().any(|a| a.remind)
 }
 
 /// How reminders are delivered now, for Settings.
@@ -287,7 +287,7 @@ fn registration(p: &prefs::Prefs) -> ntfyctrl::Registration {
 
 /// Where the systemd user units go (BINCTRL_SYSTEMD_DIR for tests; systemd reads ~/.config/systemd/user).
 fn unit_dir() -> std::path::PathBuf {
-    match std::env::var("BINCTRL_SYSTEMD_DIR") {
+    match hook!("BINCTRL_SYSTEMD_DIR") {
         Ok(d) if !d.is_empty() => d.into(),
         _ => glib::user_config_dir().join("systemd").join("user"),
     }
@@ -310,7 +310,7 @@ fn systemctl(steps: Vec<Vec<String>>, then: impl FnOnce() + Send + 'static) {
 /// The timer and its service: `binctrl --remind` at both times (Persistent: a time missed while the
 /// phone was off runs at the next start, and `--remind` then only sends what is still due).
 fn timer_units(p: &prefs::Prefs) -> (String, String) {
-    let exe = std::env::current_exe().map(|p| p.display().to_string()).unwrap_or_else(|_| "binctrl".into());
+    let exe = crate::stable_exe();
     let mut env = String::new();
     if crate::is_test() {
         for (k, v) in std::env::vars() {

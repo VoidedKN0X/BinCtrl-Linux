@@ -2,6 +2,38 @@
 //! BinCtrl for Linux phones: the waste collection calendar for addresses in Belgium (Fost Plus'
 //! Recycle! data), with reminders, the sorting guide and recycling parks, on GTK4/libadwaita.
 
+
+/// Test and measuring hooks (environment variables) exist only in builds with the `testhooks`
+/// feature; in a normal build they read as unset and their names aren't in the program.
+#[cfg(feature = "testhooks")]
+macro_rules! hook {
+    ($n:expr) => {
+        std::env::var($n)
+    };
+}
+#[cfg(not(feature = "testhooks"))]
+macro_rules! hook {
+    ($n:expr) => {{
+        let _ = &$n;
+        Err::<String, std::env::VarError>(std::env::VarError::NotPresent)
+    }};
+}
+#[cfg(feature = "testhooks")]
+#[allow(unused_macros)]
+macro_rules! hook_os {
+    ($n:expr) => {
+        std::env::var_os($n)
+    };
+}
+#[cfg(not(feature = "testhooks"))]
+#[allow(unused_macros)]
+macro_rules! hook_os {
+    ($n:expr) => {{
+        let _ = &$n;
+        None::<std::ffi::OsString>
+    }};
+}
+
 mod api;
 mod data;
 mod i18n;
@@ -15,6 +47,11 @@ mod store;
 mod theme;
 mod time;
 mod ui;
+#[cfg(all(test, feature = "testhooks"))]
+mod fuzz_tests;
+#[cfg(all(test, feature = "testhooks"))]
+mod fuzzmock;
+
 
 use adw::prelude::*;
 use gtk::gio;
@@ -22,8 +59,24 @@ use gtk::gio;
 /// BINCTRL_TEST=1: a test instance with its own app id (com.vknxworks.BinCtrl.Test), D-Bus name,
 /// notifications, reminder timer and keyring items, so it never talks to your running BinCtrl.
 /// Use it with temporary XDG_CONFIG_HOME / XDG_DATA_HOME / XDG_CACHE_HOME.
+/// This program's path for timers and registrations. While a new version is being installed over a
+/// running one, Linux reports the old file as "… (deleted)": then the installed copy
+/// (~/.local/bin/binctrl) is the one to start.
+pub fn stable_exe() -> String {
+    let own = std::env::current_exe().map(|p| p.display().to_string()).unwrap_or_default();
+    let own = own.trim_end_matches(" (deleted)").to_string();
+    if !own.is_empty() && std::path::Path::new(&own).is_file() {
+        return own;
+    }
+    let installed = gtk::glib::home_dir().join(".local/bin/binctrl");
+    if installed.is_file() { installed.display().to_string() } else { "binctrl".into() }
+}
+
 pub fn is_test() -> bool {
-    std::env::var("BINCTRL_TEST").is_ok_and(|v| v == "1")
+    if !cfg!(feature = "testhooks") {
+        return false;
+    }
+    hook!("BINCTRL_TEST").is_ok_and(|v| v == "1")
 }
 
 pub fn app_id() -> &'static str {
@@ -63,7 +116,7 @@ fn main() -> gtk::glib::ExitCode {
         }
         // For tests: BINCTRL_QUIT_AFTER=40 quits after 40 seconds, taking back every notification it
         // sent (so a test leaves nothing behind on the phone).
-        if let Some(secs) = std::env::var("BINCTRL_QUIT_AFTER").ok().and_then(|s| s.parse::<u32>().ok()) {
+        if let Some(secs) = hook!("BINCTRL_QUIT_AFTER").ok().and_then(|s| s.parse::<u32>().ok()) {
             let a = app.clone();
             gtk::glib::timeout_add_seconds_local_once(secs, move || {
                 remind::withdraw_all();

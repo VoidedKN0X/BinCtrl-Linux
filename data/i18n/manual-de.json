@@ -307,5 +307,8 @@
 "{n} min ago": "vor {n} Min.",
 "{n} week": "{n} Woche",
 "{n} weeks": "{n} Wochen",
-"{place} · updated {when}": "{place} · aktualisiert {when}"
+"{place} · updated {when}": "{place} · aktualisiert {when}",
+"Run in the background": "Im Hintergrund ausführen",
+"Lets BinCtrl send the reminders below while it's closed; nothing stays running in between. Off: no reminders.": "Lässt BinCtrl die Erinnerungen unten senden, während es geschlossen ist; dazwischen läuft nichts weiter. Aus: keine Erinnerungen.",
+"Reminders are off while BinCtrl doesn't run in the background.": "Erinnerungen sind aus, solange BinCtrl nicht im Hintergrund ausgeführt wird."
 }

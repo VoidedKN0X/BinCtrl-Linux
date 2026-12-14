@@ -40,7 +40,9 @@ fn fill(win: &Window, body: &gtk::Box) {
     let p = prefs::load();
 
     // Reminders.
-    let how = if !crate::remind::wanted() {
+    let how = if !p.background {
+        t("Reminders are off while BinCtrl doesn't run in the background.").to_string()
+    } else if !crate::remind::wanted() {
         t("Turn on a time below and reminders for an address.").to_string()
     } else if crate::remind::via_ntfyctrl() {
         t("NtfyCtrl wakes BinCtrl at these times, so nothing keeps running in between.").to_string()
@@ -48,6 +50,12 @@ fn fill(win: &Window, body: &gtk::Box) {
         t("A timer of the system (systemd) starts BinCtrl briefly at these times, so nothing keeps running in between. With NtfyCtrl switched on, NtfyCtrl does it instead.").to_string()
     };
     let g = Group::new(Some(t("Reminders"))).with_footer(&format!("{how} {}", t("A reminder only comes when something is collected, and a time missed while the phone was off still reminds you if it isn't too late.")));
+    let (w, b) = (win.clone(), body.clone());
+    g.add(&widgets::switch_row(t("Run in the background"), Some(t("Lets BinCtrl send the reminders below while it's closed; nothing stays running in between. Off: no reminders.")), Some("system-run-symbolic"), p.background, move |v| {
+        prefs::update(|p| p.background = v);
+        crate::remind::apply();
+        refill(&w, &b);
+    }));
     let (w, b) = (win.clone(), body.clone());
     g.add(&widgets::switch_row(t("The evening before"), Some(t("What to put out tonight")), Some("weather-clear-night-symbolic"), p.remind_evening, move |v| {
         prefs::update(|p| p.remind_evening = v);

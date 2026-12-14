@@ -105,6 +105,16 @@ pub fn date_time(z: &Zone, t: i64) -> String {
 }
 
 /// "5 min ago", "2 h ago", or the date.
+/// [ago] in the middle of a sentence ("updated just now"): a capital first letter made small.
+pub fn ago_inline(at: i64) -> String {
+    let s = ago(at);
+    let mut c = s.chars();
+    match c.next() {
+        Some(f) if f.is_uppercase() && c.clone().next().is_some_and(|n| n.is_lowercase()) => f.to_lowercase().chain(c).collect(),
+        _ => s,
+    }
+}
+
 pub fn ago(at: i64) -> String {
     let d = (now() - at).max(0);
     if d < 60 {
@@ -197,7 +207,7 @@ pub fn days_in_month(y: i32, m: u32) -> u32 {
 
 /// Today on the phone's clock. For tests: BINCTRL_TODAY=2026-04-05 pretends it's that day.
 pub fn today() -> Date {
-    if let Some(d) = std::env::var("BINCTRL_TODAY").ok().and_then(|s| Date::parse(&s)) {
+    if let Some(d) = hook!("BINCTRL_TODAY").ok().and_then(|s| Date::parse(&s)) {
         return d;
     }
     let (y, m, d, _, _, _) = Zone::local().parts(now());
@@ -206,7 +216,7 @@ pub fn today() -> Date {
 
 /// Minutes since local midnight now (BINCTRL_NOW=19:05 pretends it's that time, for tests).
 pub fn minutes_now() -> i32 {
-    if let Some((h, m)) = std::env::var("BINCTRL_NOW").ok().and_then(|s| parse_hm(&s)) {
+    if let Some((h, m)) = hook!("BINCTRL_NOW").ok().and_then(|s| parse_hm(&s)) {
         return h * 60 + m;
     }
     let (_, _, _, h, m, _) = Zone::local().parts(now());

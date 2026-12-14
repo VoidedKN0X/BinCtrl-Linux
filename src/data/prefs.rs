@@ -19,6 +19,9 @@ pub struct Prefs {
     pub reduce_transparency: bool,
     /// App lock: "IMMEDIATELY", "MINUTE_1", "MINUTES_5", "MINUTES_15", "HOUR_1" or "RESTART".
     pub lock_timeout: String,
+    /// "Run in the background": reminders may start BinCtrl while it's closed (systemd timer or
+    /// NtfyCtrl). Off: no timer, no NtfyCtrl registration, no reminders.
+    pub background: bool,
     /// The evening before a collection: a reminder at `evening_time`.
     pub remind_evening: bool,
     pub evening_time: String,
@@ -44,6 +47,7 @@ impl Default for Prefs {
             wallpaper_colour: true,
             reduce_transparency: false,
             lock_timeout: "IMMEDIATELY".into(),
+            background: true,
             remind_evening: false,
             evening_time: "19:00".into(),
             remind_morning: false,
@@ -136,5 +140,17 @@ pub fn update(f: impl FnOnce(&mut Prefs)) -> Prefs {
 pub fn watch(owner: &impl gtk::prelude::IsA<gtk::Widget>, f: impl Fn(&Prefs) + 'static) {
     use gtk::prelude::*;
     let weak = owner.upcast_ref::<gtk::Widget>().downgrade();
-    WATCHERS.with(|w| w.borrow_mut().push((weak, std::rc::Rc::new(f))));
+    let slot = crate::ui::widgets::release_when_closed(owner.upcast_ref(), std::rc::Rc::new(f) as std::rc::Rc<dyn Fn(&Prefs)>);
+    WATCHERS.with(|w| {
+        w.borrow_mut().push((
+            weak,
+            std::rc::Rc::new(move |x: &Prefs| {
+                // No borrow is held while it runs.
+                let f = slot.borrow().clone();
+                if let Some(f) = f {
+                    f(x);
+                }
+            }),
+        ))
+    });
 }

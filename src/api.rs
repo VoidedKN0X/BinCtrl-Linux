@@ -72,7 +72,7 @@ pub fn humanize(err: &anyhow::Error) -> String {
 /// (the path keeps the real host's name as its first part). Never set in normal use.
 pub fn test_base() -> Option<&'static str> {
     static B: OnceLock<Option<String>> = OnceLock::new();
-    B.get_or_init(|| std::env::var("BINCTRL_TEST_BASE").ok().filter(|s| s.starts_with("http://127.0.0.1") || s.starts_with("http://localhost"))).as_deref()
+    B.get_or_init(|| hook!("BINCTRL_TEST_BASE").ok().filter(|s| s.starts_with("http://127.0.0.1") || s.starts_with("http://localhost"))).as_deref()
 }
 
 pub fn client() -> &'static reqwest::Client {
@@ -129,8 +129,7 @@ async fn call(post: bool, path_and_query: &str) -> anyhow::Result<serde_json::Va
         return fail(status, match status {
             404 => t("Recycle! doesn't know this address").to_string(),
             429 => t("Recycle! is busy. Try again in a minute.").to_string(),
-            s if s >= 500 => t("Recycle! has a problem right now. Try again later.").to_string(),
-            s => format!("HTTP {s}"),
+            _ => t("Recycle! has a problem right now. Try again later.").to_string(),
         });
     }
     Ok(serde_json::from_slice(&body)?)

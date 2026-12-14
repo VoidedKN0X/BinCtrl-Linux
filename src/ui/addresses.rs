@@ -142,7 +142,7 @@ where
                         status.set_label("");
                         results.set_visible(true);
                         // For tests: with BINCTRL_ADD set, the first result is picked by itself.
-                        if std::env::var("BINCTRL_ADD").is_ok() {
+                        if hook!("BINCTRL_ADD").is_ok() {
                             if let Some(first) = list.first().cloned() {
                                 let pick = pick.clone();
                                 gtk::glib::timeout_add_local_once(std::time::Duration::from_millis(1500), move || pick(first));
@@ -184,7 +184,7 @@ pub fn open_add(win: &Window) {
         move |z| open_street(&w, z),
     );
     // For tests: BINCTRL_ADD=9000/Veldstraat/1 fills the steps (picking the first result each time).
-    if let Ok(v) = std::env::var("BINCTRL_ADD") {
+    if let Ok(v) = hook!("BINCTRL_ADD") {
         e.set_text(v.split('/').next().unwrap_or_default());
     }
 }
@@ -206,7 +206,7 @@ fn open_street(win: &Window, z: Zipcode) {
         |s: &Street| (s.name.get(), String::new()),
         move |s| open_number(&w, z2.clone(), s),
     );
-    if let Some(s) = std::env::var("BINCTRL_ADD").ok().and_then(|v| v.split('/').nth(1).map(str::to_string)) {
+    if let Some(s) = hook!("BINCTRL_ADD").ok().and_then(|v| v.split('/').nth(1).map(str::to_string)) {
         e.set_text(&s);
     }
 }
@@ -289,10 +289,10 @@ fn open_number(win: &Window, z: Zipcode, s: Street) {
     let s2 = save.clone();
     entry.connect_activate(move |_| s2.emit_clicked());
     entry.grab_focus();
-    if let Some(n) = std::env::var("BINCTRL_ADD").ok().and_then(|v| v.split('/').nth(2).map(str::to_string)) {
+    if let Some(n) = hook!("BINCTRL_ADD").ok().and_then(|v| v.split('/').nth(2).map(str::to_string)) {
         entry.set_text(&n);
         // "…/save" adds it too.
-        if std::env::var("BINCTRL_ADD").is_ok_and(|v| v.ends_with("/save")) {
+        if hook!("BINCTRL_ADD").is_ok_and(|v| v.ends_with("/save")) {
             gtk::glib::timeout_add_local_once(std::time::Duration::from_millis(2500), move || save.emit_clicked());
         }
     }
