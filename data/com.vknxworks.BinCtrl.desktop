@@ -1,0 +1,47 @@
+[Desktop Entry]
+Type=Application
+Name=BinCtrl
+GenericName=Waste calendar
+GenericName[nl]=Afvalkalender
+GenericName[fr]=Calendrier des collectes
+GenericName[de]=Abfallkalender
+Comment=When your waste is collected in Belgium, with reminders, the sorting guide and recycling parks
+Comment[nl]=Wanneer je afval wordt opgehaald, met herinneringen, sorteerwijzer en recyclageparken
+Comment[fr]=Quand vos déchets sont collectés, avec rappels, guide de tri et recyparcs
+Comment[de]=Wann dein Abfall abgeholt wird, mit Erinnerungen, Sortierhilfe und Recyclinghöfen
+Exec=binctrl
+Icon=com.vknxworks.BinCtrl
+Terminal=false
+Categories=Utility;GTK;
+Keywords=waste;garbage;bin;recycling;collection;calendar;PMD;Recycle;afval;ophaling;déchets;collecte;Abfall;Müll;
+StartupNotify=true
+X-Purism-FormFactor=Workstation;Mobile;
+Actions=calendar;guide;parks;add-address;
+
+[Desktop Action calendar]
+Name=Calendar
+Name[nl]=Kalender
+Name[fr]=Calendrier
+Name[de]=Kalender
+Exec=binctrl --calendar
+
+[Desktop Action guide]
+Name=Sorting guide
+Name[nl]=Sorteerwijzer
+Name[fr]=Guide de tri
+Name[de]=Sortierhilfe
+Exec=binctrl --guide
+
+[Desktop Action parks]
+Name=Recycling parks
+Name[nl]=Recyclageparken
+Name[fr]=Recyparcs
+Name[de]=Recyclinghöfe
+Exec=binctrl --parks
+
+[Desktop Action add-address]
+Name=Add an address
+Name[nl]=Adres toevoegen
+Name[fr]=Ajouter une adresse
+Name[de]=Adresse hinzufügen
+Exec=binctrl --add-address

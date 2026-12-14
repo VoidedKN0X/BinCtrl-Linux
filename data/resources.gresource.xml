@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/com/vknxworks/BinCtrl">
+    <file>style.css</file>
+    <file alias="icons/scalable/actions/bin-bin-symbolic.svg" preprocess="xml-stripblanks">icons/scalable/actions/bin-bin-symbolic.svg</file>
+    <file alias="icons/scalable/actions/bin-person-symbolic.svg" preprocess="xml-stripblanks">icons/scalable/actions/bin-person-symbolic.svg</file>
+    <file alias="icons/scalable/actions/bin-recycle-symbolic.svg" preprocess="xml-stripblanks">icons/scalable/actions/bin-recycle-symbolic.svg</file>
+  </gresource>
+</gresources>

@@ -1,0 +1,140 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//! The app's settings: a JSON file in ~/.config/binctrl. Not secret: the lock's keys live in lock.rs
+//! and the keyring, your addresses in addresses.rs.
+
+use std::cell::RefCell;
+use std::path::PathBuf;
+
+use serde::{Deserialize, Serialize};
+
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+#[serde(default)]
+pub struct Prefs {
+    /// "system", "light", "dark" or "black".
+    pub theme: String,
+    /// "Colour from wallpaper" (on by default): the tones come from the phone's accent colour
+    /// instead of BinCtrl's green.
+    pub wallpaper_colour: bool,
+    /// Solid panels instead of glass.
+    pub reduce_transparency: bool,
+    /// App lock: "IMMEDIATELY", "MINUTE_1", "MINUTES_5", "MINUTES_15", "HOUR_1" or "RESTART".
+    pub lock_timeout: String,
+    /// The evening before a collection: a reminder at `evening_time`.
+    pub remind_evening: bool,
+    pub evening_time: String,
+    /// The morning of a collection: a reminder at `morning_time`.
+    pub remind_morning: bool,
+    pub morning_time: String,
+    /// Fractions (by id) you don't want reminders for.
+    pub muted_fractions: Vec<String>,
+    /// Remind about the waste company's events too.
+    pub remind_events: bool,
+    /// Show the waste company's events in the lists and the calendar.
+    pub show_events: bool,
+    /// Weeks shown in Upcoming.
+    pub upcoming_weeks: u32,
+    /// "system", "24" or "12".
+    pub clock: String,
+}
+
+impl Default for Prefs {
+    fn default() -> Self {
+        Self {
+            theme: "system".into(),
+            wallpaper_colour: true,
+            reduce_transparency: false,
+            lock_timeout: "IMMEDIATELY".into(),
+            remind_evening: false,
+            evening_time: "19:00".into(),
+            remind_morning: false,
+            morning_time: "06:30".into(),
+            muted_fractions: vec![],
+            remind_events: false,
+            show_events: true,
+            upcoming_weeks: 8,
+            clock: "system".into(),
+        }
+    }
+}
+
+impl Prefs {
+    pub fn lock_timeout_secs(&self) -> Option<i64> {
+        match self.lock_timeout.as_str() {
+            "MINUTE_1" => Some(60),
+            "MINUTES_5" => Some(300),
+            "MINUTES_15" => Some(900),
+            "HOUR_1" => Some(3600),
+            "RESTART" => None,
+            _ => Some(0),
+        }
+    }
+}
+
+pub fn dir() -> PathBuf {
+    gtk::glib::user_config_dir().join("binctrl")
+}
+
+fn path() -> PathBuf {
+    dir().join("settings.json")
+}
+
+thread_local! {
+    static CACHE: RefCell<Option<Prefs>> = const { RefCell::new(None) };
+    static WATCHERS: RefCell<Vec<(gtk::glib::WeakRef<gtk::Widget>, std::rc::Rc<dyn Fn(&Prefs)>)>> = const { RefCell::new(Vec::new()) };
+}
+
+/// Reads the settings file (any thread).
+pub fn read_file() -> Prefs {
+    std::fs::read(path()).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default()
+}
+
+pub fn load() -> Prefs {
+    if let Some(p) = CACHE.try_with(|c| c.borrow().clone()).ok().flatten() {
+        return p;
+    }
+    let p = read_file();
+    let _ = CACHE.try_with(|c| c.replace(Some(p.clone())));
+    p
+}
+
+/// Writes a file atomically, readable only by you.
+pub fn write_private(path: &std::path::Path, bytes: &[u8]) -> bool {
+    use std::io::Write;
+    use std::os::unix::fs::OpenOptionsExt;
+    if let Some(d) = path.parent() {
+        let _ = std::fs::create_dir_all(d);
+    }
+    let tmp = path.with_extension("tmp");
+    let ok = std::fs::OpenOptions::new().write(true).create(true).truncate(true).mode(0o600).open(&tmp).and_then(|mut f| f.write_all(bytes).and_then(|_| f.sync_all())).is_ok();
+    ok && std::fs::rename(&tmp, path).is_ok()
+}
+
+pub fn save(p: &Prefs) {
+    if let Ok(j) = serde_json::to_vec_pretty(p) {
+        write_private(&path(), &j);
+    }
+    let _ = CACHE.try_with(|c| c.replace(Some(p.clone())));
+    let list: Vec<_> = WATCHERS.with(|w| {
+        let mut w = w.borrow_mut();
+        w.retain(|(r, _)| r.upgrade().is_some());
+        w.iter().map(|(_, f)| f.clone()).collect()
+    });
+    for f in list {
+        f(p);
+    }
+}
+
+/// Changes the settings with `f` and saves them.
+pub fn update(f: impl FnOnce(&mut Prefs)) -> Prefs {
+    let mut p = load();
+    f(&mut p);
+    save(&p);
+    p
+}
+
+/// Calls `f` after every change while `owner` is alive.
+pub fn watch(owner: &impl gtk::prelude::IsA<gtk::Widget>, f: impl Fn(&Prefs) + 'static) {
+    use gtk::prelude::*;
+    let weak = owner.upcast_ref::<gtk::Widget>().downgrade();
+    WATCHERS.with(|w| w.borrow_mut().push((weak, std::rc::Rc::new(f))));
+}
