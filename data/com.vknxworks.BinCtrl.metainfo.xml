@@ -41,6 +41,24 @@
     <control>keyboard</control>
     <control>pointing</control>
   </supports>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/VoidedKN0X/BinCtrl-Linux/main/data/screenshots/1-upcoming.png</image>
+      <caption>The next collections for your address</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/VoidedKN0X/BinCtrl-Linux/main/data/screenshots/2-calendar.png</image>
+      <caption>The collection calendar</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/VoidedKN0X/BinCtrl-Linux/main/data/screenshots/3-sorting-guide.png</image>
+      <caption>The sorting guide: what goes where</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/VoidedKN0X/BinCtrl-Linux/main/data/screenshots/4-recycling-parks.png</image>
+      <caption>Recycling parks with their opening hours</caption>
+    </screenshot>
+  </screenshots>
   <content_rating type="oars-1.1"/>
   <releases>
     <release version="1.0.1" date="2026-12-15">

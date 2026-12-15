@@ -11,6 +11,14 @@ its calendar through Recycle!.
 It comes in the series' "Ctrl Tonal" look; BinCtrl's seed colour is leaf green, **#8CDE73**, or your
 phone's accent colour.
 
+## Screenshots
+
+<p>
+  <img src="data/screenshots/1-upcoming.png" width="200" alt="The next collections for your address">
+  <img src="data/screenshots/2-calendar.png" width="200" alt="The collection calendar">
+  <img src="data/screenshots/3-sorting-guide.png" width="200" alt="The sorting guide: what goes where">
+</p>
+
 ## Features
 
 - **Addresses**: add an address in three steps, as Recycle! knows it: postcode or town (every
