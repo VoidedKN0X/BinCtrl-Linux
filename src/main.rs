@@ -93,11 +93,9 @@ fn main() -> gtk::glib::ExitCode {
             gtk::IconTheme::for_display(&d).add_resource_path("/com/vknxworks/BinCtrl/icons");
         }
         let p = data::prefs::load();
-        // Test hook: CTRL_FONT_SCALE=1.25 scales every text like the phone's text size setting.
+        // Test hook: BINCTRL_TEST_FONT / CTRL_FONT_SCALE=1.25 scales every text like the phone's text size setting.
         #[cfg(feature = "testhooks")]
-        if let (Some(s), Some(st)) = (hook!("CTRL_FONT_SCALE").ok().and_then(|v| v.parse::<f64>().ok()), gtk::Settings::default()) {
-            st.set_gtk_xft_dpi((96.0 * 1024.0 * s) as i32);
-        }
+        ui::soak::font("BINCTRL_TEST_FONT");
         theme::init("/com/vknxworks/BinCtrl", &p.theme, p.wallpaper_colour, p.reduce_transparency);
         remind::init(app);
         let quit = gio::SimpleAction::new("quit", None);
@@ -137,8 +135,7 @@ fn main() -> gtk::glib::ExitCode {
             let force = args.iter().any(|a| a == "--force");
             let hold = app.hold();
             let a = app.clone();
-            remind::check(kind, force, move |n| {
-                eprintln!("binctrl: {n} reminder(s) sent");
+            remind::check(kind, force, move |_| {
                 // A moment for the notification to reach the desktop before a window-less process ends.
                 gtk::glib::timeout_add_seconds_local_once(3, move || {
                     drop(hold);

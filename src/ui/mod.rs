@@ -10,7 +10,10 @@ pub mod guide;
 pub mod home;
 pub mod lock;
 pub mod parks;
+pub mod release;
 pub mod settings;
+#[cfg(feature = "testhooks")]
+pub mod soak;
 pub mod upcoming;
 pub mod widgets;
 pub mod window;

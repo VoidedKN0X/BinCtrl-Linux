@@ -298,4 +298,14 @@ pub fn after_start(win: &Window) {
             gtk::glib::timeout_add_local_once(std::time::Duration::from_millis(300 + 6000 * i as u64), move || crate::ui::open_target(&w, &target));
         }
     }
+    // BINCTRL_TEST_SOAK=<secs> (test builds): every few seconds the next tab or screen, for long runs.
+    #[cfg(feature = "testhooks")]
+    {
+        let mut steps: Vec<crate::ui::soak::Step> = vec![];
+        for t in ["upcoming", "calendar", "guide", "parks", "addresses", "add-address", "fraction/2", "search/glas", "park/1", "points", "you", "settings", "settings-end", "refresh", "upcoming"] {
+            let w = win.clone();
+            steps.push((t, std::rc::Rc::new(move || crate::ui::open_target(&w, t))));
+        }
+        crate::ui::soak::start(win.widget(), "BINCTRL_TEST_SOAK", "BINCTRL_TEST_FONT", steps);
+    }
 }
