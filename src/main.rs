@@ -40,6 +40,7 @@ mod i18n;
 mod ics;
 mod logos;
 mod model;
+mod places;
 mod ntfyctrl;
 mod remind;
 mod rt;

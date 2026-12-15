@@ -50,6 +50,7 @@ pub fn open(win: &Window) {
     for (title, sub, url) in [
         ("Recycle! (Fost Plus)", t("Collection calendars, the sorting guide, recycling parks and collection points, as on recycleapp.be"), "https://www.recycleapp.be/"),
         (t("Your waste company"), t("Changes, holidays and events come from them through Recycle!"), "https://www.fostplus.be/"),
+        ("GeoNames", t("Place names for finding your town by name (CC BY 4.0)"), "https://www.geonames.org/"),
     ] {
         let w = win.clone();
         g.add(&widgets::nav_row(title, Some(sub), Some("web-browser-symbolic"), move || widgets::open_url(&w, url)));

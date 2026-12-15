@@ -15,7 +15,9 @@ phone):
 
 `cargo build` and `cargo test` work on the PC too. Translations: `python3 -I scripts/i18n.py table .`
 builds `data/i18n/{nl,fr,de}.json` from `data/i18n/manual-*.json` and lists anything untranslated in
-`data/i18n/missing.tsv`. The app icon is drawn by `python3 -I scripts/make-icon.py
+`data/i18n/missing.tsv`. The place names for the postcode search: `python3 -I scripts/make-places.py BE.txt
+data/places-be.tsv` with `BE.txt` from GeoNames' `https://download.geonames.org/export/zip/BE.zip`
+(CC BY 4.0). The app icon is drawn by `python3 -I scripts/make-icon.py
 data/icons/com.vknxworks.BinCtrl.png`.
 
 ## Testing hooks

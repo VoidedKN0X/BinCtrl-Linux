@@ -310,5 +310,6 @@
 "{place} · updated {when}": "{place} · aktualisiert {when}",
 "Run in the background": "Im Hintergrund ausführen",
 "Lets BinCtrl send the reminders below while it's closed; nothing stays running in between. Off: no reminders.": "Lässt BinCtrl die Erinnerungen unten senden, während es geschlossen ist; dazwischen läuft nichts weiter. Aus: keine Erinnerungen.",
-"Reminders are off while BinCtrl doesn't run in the background.": "Erinnerungen sind aus, solange BinCtrl nicht im Hintergrund ausgeführt wird."
+"Reminders are off while BinCtrl doesn't run in the background.": "Erinnerungen sind aus, solange BinCtrl nicht im Hintergrund ausgeführt wird.",
+"Place names for finding your town by name (CC BY 4.0)": "Ortsnamen, um deine Gemeinde nach Namen zu finden (CC BY 4.0)"
 }

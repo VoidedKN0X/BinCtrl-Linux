@@ -11,8 +11,9 @@ phone's accent colour.
 
 ## Features
 
-- **Addresses**: add an address in three steps, as Recycle! knows it: postcode (or the
-  municipality's name), street, house number; checked with Recycle! before it's added (and you're
+- **Addresses**: add an address in three steps, as Recycle! knows it: postcode or town (every
+  place of a postcode on its own row, like "8800 Rumbeke" next to "8800 Roeselare", and the one you
+  pick is what the address shows; a town's name is looked up on the phone), street, house number; checked with Recycle! before it's added (and you're
   told when it has no collections). Several addresses (up to 12), each with your own name ("Home"),
   reorder, remove; switch between them at the top of every tab.
 - **Upcoming**: the next collection large, with the fractions' own logos and colours (PMD,
@@ -99,6 +100,12 @@ that publish through it, read through the public API the recycleapp.be web app u
 (`api.fostplus.be/recyclecms/public/v1`, no key or token). BinCtrl sends it only the postcodes,
 streets and house numbers of your addresses. BinCtrl is not made or endorsed by Fost Plus or any
 waste company.
+
+Finding a postcode by a town's name uses a list of Belgian postcodes and place names built into
+BinCtrl, made from the postal code data of [GeoNames](https://www.geonames.org/)
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), with the other languages' names of
+larger towns added (`data/places-be.tsv`, made by `scripts/make-places.py`). The search happens on
+the phone; only the postcodes found are sent to Recycle!.
 
 ## Building
 

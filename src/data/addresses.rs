@@ -30,6 +30,11 @@ pub struct Address {
 }
 
 impl Address {
+    /// A new address at the place picked in the postcode step ("8800 Rumbeke"): that place's name is
+    /// what it shows, not the postcode's first.
+    pub fn picked(z: &crate::api::Zipcode, s: &crate::api::Street, house: &str) -> Address {
+        Address { zipcode_id: z.id.clone(), zipcode: z.code.clone(), city: z.city.clone(), street_id: s.id.clone(), street: s.name.clone(), house_number: house.to_string(), ..Default::default() }
+    }
     /// "Veldstraat 1".
     pub fn street_line(&self) -> String {
         format!("{} {}", self.street.get(), self.house_number).trim().to_string()

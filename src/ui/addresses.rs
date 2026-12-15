@@ -168,7 +168,7 @@ where
     entry
 }
 
-/// Step 1: the postcode (or the municipality's name).
+/// Step 1: the postcode or the town's name; one row per place of a postcode ("8800 Rumbeke").
 pub fn open_add(win: &Window) {
     let w = win.clone();
     let e = search_page(
@@ -180,7 +180,7 @@ pub fn open_add(win: &Window) {
         2,
         gtk::InputPurpose::FreeForm,
         |q| api::zipcodes(q),
-        |z: &Zipcode| (format!("{} {}", z.code, z.city.get()), String::new()),
+        |z: &Zipcode| (format!("{} {}", z.code, z.city.get()), z.municipality_line()),
         move |z| open_street(&w, z),
     );
     // For tests: BINCTRL_ADD=9000/Veldstraat/1 fills the steps (picking the first result each time).
@@ -242,15 +242,9 @@ fn open_number(win: &Window, z: Zipcode, s: Street) {
         b.set_sensitive(false);
         st2.set_label(t("Checking with Recycle!…"));
         let a = Address {
-            id: String::new(),
-            zipcode_id: z.id.clone(),
-            zipcode: z.code.clone(),
-            city: z.city.clone(),
-            street_id: s.id.clone(),
-            street: s.name.clone(),
-            house_number: house.clone(),
             nickname: Some(n2.text().trim().chars().take(60).collect::<String>()).filter(|n| !n.is_empty()),
             remind: sw2.is_active(),
+            ..Address::picked(&z, &s, &house)
         };
         let (w, st2, b, busy) = (w.clone(), st2.clone(), b.clone(), busy.clone());
         rt::spawn_local(async move {

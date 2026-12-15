@@ -139,14 +139,26 @@ fn items(v: &serde_json::Value) -> Vec<serde_json::Value> {
     v.get("items").and_then(|i| i.as_array()).cloned().unwrap_or_default()
 }
 
-/// A postcode with its municipality ("9000 Gent").
+/// A postcode with one of its places ("8800 Rumbeke"): the API keeps one id per postcode, so every
+/// place of a postcode shares it; the place you pick is what the address shows.
 #[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq)]
 #[serde(default)]
 pub struct Zipcode {
-    /// The API's id ("9000-44021").
+    /// The API's id ("8800-36015").
     pub id: String,
     pub code: String,
+    /// The place ("Rumbeke").
     pub city: model::Names,
+    /// The municipality it belongs to ("Roeselare").
+    pub municipality: model::Names,
+}
+
+impl Zipcode {
+    /// The municipality, when it isn't the place itself ("Roeselare" under "8800 Rumbeke").
+    pub fn municipality_line(&self) -> String {
+        let (c, m) = (self.city.get(), self.municipality.get());
+        if m.is_empty() || crate::places::fold(&c) == crate::places::fold(&m) { String::new() } else { m }
+    }
 }
 
 /// A street in a postcode.
@@ -157,23 +169,97 @@ pub struct Street {
     pub name: model::Names,
 }
 
-/// Postcodes and municipalities matching `q` ("9000", "Gent").
+/// One row per place of every postcode in a /zipcodes answer (8800: Roeselare, then Beveren,
+/// Oekene, Rumbeke), only postcode `code` if given; postcodes Recycle! doesn't serve are left out.
+pub fn zipcode_rows(v: &serde_json::Value, code: Option<&str>) -> Vec<Zipcode> {
+    let mut out = vec![];
+    for z in items(v) {
+        if z.get("available").and_then(|a| a.as_bool()) == Some(false) {
+            continue;
+        }
+        let (Some(id), Some(c)) = (z.get("id").and_then(|x| x.as_str()), z.get("code").and_then(|x| x.as_str())) else { continue };
+        if code.is_some_and(|w| w != c) {
+            continue;
+        }
+        let municipality = model::Names::from_json(z.get("city").and_then(|c| c.get("names")));
+        let mut names: Vec<model::Names> = z.get("names").and_then(|n| n.as_array()).map(|a| a.iter().map(|n| model::Names::from_json(Some(n))).filter(|n| !n.is_empty()).collect()).unwrap_or_default();
+        if names.is_empty() {
+            names.push(municipality.clone());
+        }
+        let main = |n: &model::Names| !municipality.is_empty() && *n == municipality;
+        names.sort_by_key(|n| (!main(n), crate::places::fold(&n.get())));
+        names.dedup_by_key(|n| crate::places::fold(&n.get()));
+        out.extend(names.into_iter().map(|city| Zipcode { id: id.to_string(), code: c.to_string(), city, municipality: municipality.clone() }));
+    }
+    // Sorted by postcode; a postcode's places stay together, its municipality first.
+    out.sort_by(|a, b| a.code.cmp(&b.code));
+    out
+}
+
+/// How well a row's place matches the name `q` (folded), in any of its languages.
+fn row_rank(z: &Zipcode, q: &str) -> Option<u8> {
+    z.city.0.values().filter_map(|n| crate::places::rank(&crate::places::fold(n), q)).min()
+}
+
+/// The rows of `rows` whose place matches the name `q`, best first; if none does (a hamlet Recycle!
+/// doesn't list, a name in another language), the municipality's rows.
+pub fn rows_named(rows: Vec<Zipcode>, q: &str) -> Vec<Zipcode> {
+    let q = crate::places::fold(q);
+    let mut hit: Vec<(u8, usize, Zipcode)> = rows.iter().enumerate().filter_map(|(i, z)| row_rank(z, &q).map(|r| (r, i, z.clone()))).collect();
+    if hit.is_empty() {
+        return rows.into_iter().filter(|z| z.municipality_line().is_empty()).collect();
+    }
+    hit.sort_by_key(|(r, i, _)| (*r, *i));
+    hit.into_iter().map(|(_, _, z)| z).collect()
+}
+
+async fn zipcode_answer(code: String) -> anyhow::Result<serde_json::Value> {
+    call(false, &format!("/zipcodes?q={}", enc(&code))).await
+}
+
+/// The postcode step's search: a postcode ("8800", "88"), a postcode with a place ("8800 Rumbeke") or
+/// a place's name ("Rumbeke", "Liège"). The API only searches by number: names are looked up in the
+/// bundled list of places (crate::places) first, then their postcodes (at most a few) asked of Recycle!.
 pub async fn zipcodes(q: String) -> anyhow::Result<Vec<Zipcode>> {
-    let v = call(false, &format!("/zipcodes?q={}", enc(q.trim()))).await?;
-    let mut out: Vec<Zipcode> = items(&v)
-        .iter()
-        .filter(|z| z.get("available").and_then(|a| a.as_bool()) != Some(false))
-        .filter_map(|z| {
-            let names = z.get("names").and_then(|n| n.as_array()).and_then(|a| a.first()).cloned();
-            Some(Zipcode {
-                id: z.get("id")?.as_str()?.to_string(),
-                code: z.get("code")?.as_str()?.to_string(),
-                city: model::Names::from_json(names.as_ref().or(z.get("city").and_then(|c| c.get("names")))),
-            })
-        })
-        .collect();
-    out.sort_by(|a, b| a.code.cmp(&b.code).then(a.city.get().cmp(&b.city.get())));
-    Ok(out)
+    use crate::places::{self, Query};
+    match places::parse(&q) {
+        Query::Number(n) => Ok(zipcode_rows(&zipcode_answer(n).await?, None)),
+        Query::CodeAndName(code, name) => {
+            let rows = zipcode_rows(&zipcode_answer(code.clone()).await?, Some(&code));
+            Ok(if places::fold(&name).is_empty() { rows } else { rows_named(rows, &name) })
+        }
+        Query::Name(name) => {
+            let codes = places::lookup(&name, places::MAX_CODES);
+            let tasks: Vec<_> = codes.iter().map(|c| tokio::spawn(zipcode_answer(c.clone()))).collect();
+            let (mut hits, mut first_err) = (vec![], None);
+            for (code, task) in codes.iter().zip(tasks) {
+                match task.await? {
+                    Ok(v) => hits.push((code.clone(), v)),
+                    Err(e) => {
+                        first_err.get_or_insert(e);
+                    }
+                }
+            }
+            if let (true, Some(e)) = (hits.is_empty(), first_err) {
+                return Err(e);
+            }
+            Ok(name_rows(&hits, &name))
+        }
+    }
+}
+
+/// The rows for a name from the answers for its postcodes (in the order lookup ranked them): the
+/// places that match it, the best matches first.
+pub fn name_rows(answers: &[(String, serde_json::Value)], name: &str) -> Vec<Zipcode> {
+    let q = crate::places::fold(name);
+    let mut all: Vec<(u8, usize, Zipcode)> = vec![];
+    for (i, (code, v)) in answers.iter().enumerate() {
+        for z in rows_named(zipcode_rows(v, Some(code)), name) {
+            all.push((row_rank(&z, &q).unwrap_or(4), i, z));
+        }
+    }
+    all.sort_by_key(|(r, i, _)| (*r, *i));
+    all.into_iter().map(|(_, _, z)| z).collect()
 }
 
 /// Streets in postcode `zipcode_id` matching `q`.
@@ -251,4 +337,68 @@ pub async fn asset(path: String) -> anyhow::Result<Vec<u8>> {
         return fail(status, format!("HTTP {status}"));
     }
     Ok(body)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn answer(name: &str) -> serde_json::Value {
+        let p = format!("{}/src/{name}", env!("CARGO_MANIFEST_DIR"));
+        serde_json::from_slice(&std::fs::read(p).unwrap()).unwrap()
+    }
+
+    fn places(rows: &[Zipcode]) -> Vec<String> {
+        rows.iter().map(|z| format!("{} {}", z.code, z.city.get_in("nl"))).collect()
+    }
+
+    #[test]
+    fn every_place_of_a_postcode() {
+        // The real answer for /zipcodes?q=8800: one postcode, four places.
+        let rows = zipcode_rows(&answer("test-fixtures/zipcodes-8800.json"), None);
+        assert_eq!(places(&rows), ["8800 Roeselare", "8800 Beveren", "8800 Oekene", "8800 Rumbeke"]);
+        assert!(rows.iter().all(|z| z.id == "8800-36015"));
+        assert_eq!(rows[0].municipality_line(), "");
+        assert_eq!(rows[3].municipality.get_in("nl"), "Roeselare");
+        assert_eq!(rows[0].city.get_in("fr"), "Roulers");
+        // Gent: one place, the municipality.
+        let gent = zipcode_rows(&answer("fuzz-fixtures/_api_fostplus_be_recyclecms_public_v1_zipcodes.json"), None);
+        assert_eq!(places(&gent), ["9000 Gent"]);
+        // A postcode Recycle! doesn't serve is left out; another postcode in the answer too when asked.
+        let v: serde_json::Value = serde_json::from_str(r#"{"items":[{"id":"1000-21004","code":"1000","available":false,"names":[{"nl":"Brussel"}]},{"id":"8800-36015","code":"8800","names":[{"nl":"Rumbeke"}]}]}"#).unwrap();
+        assert_eq!(places(&zipcode_rows(&v, None)), ["8800 Rumbeke"]);
+        assert!(zipcode_rows(&v, Some("8000")).is_empty());
+    }
+
+    #[test]
+    fn places_by_name() {
+        let a = [("8800".to_string(), answer("test-fixtures/zipcodes-8800.json"))];
+        let rumbeke = name_rows(&a, "rumbe");
+        assert_eq!(places(&rumbeke), ["8800 Rumbeke"]);
+        assert_eq!(rumbeke[0].municipality_line(), "Roeselare");
+        assert_eq!(places(&name_rows(&a, "RUMBEKE")), ["8800 Rumbeke"]);
+        // In another language: Roulers is Roeselare.
+        assert_eq!(places(&name_rows(&a, "Roulers")), ["8800 Roeselare"]);
+        // "e" is in every name: all, the ones that start with it first.
+        assert_eq!(name_rows(&a, "oe").len(), 2);
+        // A name Recycle! doesn't list for the postcode: the municipality.
+        assert_eq!(places(&rows_named(zipcode_rows(&a[0].1, None), "Atlantis")), ["8800 Roeselare"]);
+    }
+
+    #[test]
+    fn the_picked_place_sticks() {
+        let rows = zipcode_rows(&answer("test-fixtures/zipcodes-8800.json"), None);
+        let rumbeke = rows.iter().find(|z| z.city.get_in("nl") == "Rumbeke").unwrap();
+        let street = Street { id: "https://data.vlaanderen.be/id/straatnaam-1".into(), name: model::Names::from_json(Some(&serde_json::json!({"nl": "Meensesteenweg"}))) };
+        let a = crate::data::addresses::Address { id: "abc".into(), ..crate::data::addresses::Address::picked(rumbeke, &street, "1") };
+        assert_eq!(a.city.get_in("nl"), "Rumbeke");
+        assert_eq!(a.zipcode_id, "8800-36015");
+        // Kept as it is in the file and in a backup.
+        let back: crate::data::addresses::Address = serde_json::from_str(&serde_json::to_string(&a).unwrap()).unwrap();
+        assert_eq!(back, a);
+        let mut d = crate::data::addresses::Addresses::default();
+        d.list.push(a.clone());
+        let text = crate::data::backup::export(&d, &crate::data::prefs::Prefs::default(), "2026-12-15T12:00:00+01:00".into());
+        assert_eq!(crate::data::backup::parse(&text).unwrap().addresses[0].city.get_in("nl"), "Rumbeke");
+    }
 }
