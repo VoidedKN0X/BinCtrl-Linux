@@ -30,6 +30,14 @@ pub fn tab(win: &Window) -> gtk::Widget {
         }
     };
     fill();
+    // Test hook: BINCTRL_REBUILD=<s> builds the list again every <s> seconds (memory checks).
+    if let Some(secs) = hook!("BINCTRL_REBUILD").ok().and_then(|v| v.parse::<u32>().ok()) {
+        let f2 = fill.clone();
+        gtk::glib::timeout_add_seconds_local(secs, move || {
+            f2();
+            gtk::glib::ControlFlow::Continue
+        });
+    }
     let f2 = fill.clone();
     addresses::watch(&body, move || f2());
     let f2 = fill.clone();
