@@ -1,5 +1,7 @@
 # BinCtrl for Linux phones
 
+[![Tests](https://github.com/VoidedKN0X/BinCtrl-Linux/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/VoidedKN0X/BinCtrl-Linux/actions/workflows/ci.yml)
+
 BinCtrl is the waste collection calendar for Belgium on Linux phones (postmarketOS, Mobian and
 others with Phosh), part of the VKNXWorks "Ctrl" series. It's native Rust with GTK4 and libadwaita,
 has no Android version of its own and replaces Fost Plus' Recycle! app: it reads the same public
@@ -110,6 +112,17 @@ the phone; only the postcodes found are sent to Recycle!.
 ## Building
 
 See [DEVELOPMENT.md](DEVELOPMENT.md) for building from source.
+
+## Built by GitHub
+
+**Built by GitHub, not on a personal computer.** Releases are built by [GitHub Actions](.github/workflows/ci.yml)
+from the code in this repository, natively on aarch64 in Alpine edge, after the tests pass; the job that
+builds has no secrets and the job that publishes runs none of the app's code.
+
+**Check a download.** Compare `sha256sum BinCtrl-Linux-<version>-aarch64-alpine.tar.gz` with the SHA-256 in
+the release notes, and check where it was built with the [GitHub CLI](https://cli.github.com/):
+`gh attestation verify BinCtrl-Linux-<version>-aarch64-alpine.tar.gz -R VoidedKN0X/BinCtrl-Linux --signer-workflow VoidedKN0X/ctrl-apk/.github/workflows/app-release.yml`
+(the release workflow is shared by all Ctrl apps and lives in the Ctrl apk repository).
 
 ## Licence
 
