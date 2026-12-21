@@ -1,6 +1,6 @@
 # BinCtrl for Linux phones
 
-[![Tests](https://github.com/VoidedKN0X/BinCtrl-Linux/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/VoidedKN0X/BinCtrl-Linux/actions/workflows/ci.yml)
+[![Tests](https://github.com/VoidedKN0X/BinCtrl-Linux/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/VoidedKN0X/BinCtrl-Linux/actions/workflows/ci.yml) [![Latest release](https://img.shields.io/github/v/release/VoidedKN0X/BinCtrl-Linux?label=release)](https://github.com/VoidedKN0X/BinCtrl-Linux/releases/latest) [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
 BinCtrl is the waste collection calendar for Belgium on Linux phones (postmarketOS, Mobian and
 others with Phosh), part of the VKNXWorks "Ctrl" series. It's native Rust with GTK4 and libadwaita,
@@ -96,11 +96,48 @@ Then unpack the release tarball and run its installer (no root, installs into `~
 `sh install.sh --uninstall` removes BinCtrl with its reminder timer and NtfyCtrl registration (your
 addresses in `~/.config/binctrl` stay until you delete that folder).
 
+## Built by GitHub
+
+**Built by GitHub, not on a personal computer.** Releases are built by [GitHub Actions](.github/workflows/ci.yml)
+from the code in this repository, natively on aarch64 in Alpine edge, after the tests pass; the job that
+builds has no secrets and the job that publishes runs none of the app's code.
+
+**Check a download.** Compare `sha256sum BinCtrl-Linux-<version>-aarch64-alpine.tar.gz` with the SHA-256 in
+the release notes, and check where it was built with the [GitHub CLI](https://cli.github.com/):
+`gh attestation verify BinCtrl-Linux-<version>-aarch64-alpine.tar.gz -R VoidedKN0X/BinCtrl-Linux --signer-workflow VoidedKN0X/ctrl-apk/.github/workflows/app-release.yml`
+(the release workflow is shared by all Ctrl apps and lives in the Ctrl apk repository).
+
 ## Command line
 
 - `binctrl --remind [evening|morning] [--force]`: the reminder check (what the timer runs); without a
   kind, whatever is due now; `--force` ignores the time and "already sent".
 - `binctrl --calendar`, `--guide`, `--parks`, `--add-address`: open there.
+
+## Privacy
+
+BinCtrl has no server of its own and no analytics. It only talks to the servers and services you set up or that the app is for, and sends your data, sign-ins and keys nowhere else.
+
+## Security
+
+Found a security problem? Please don't open a public issue: [report it privately](https://github.com/VoidedKN0X/BinCtrl-Linux/security/advisories/new). [SECURITY.md](SECURITY.md) says what counts, which versions get fixes and how releases are built and protected.
+
+## Not possible on Phosh
+
+Phosh has no home-screen widgets, so there is no "next collection" widget; the reminders are the way
+to see it without opening the app. Linux has no exact-alarm service an app can hand a time to, so
+reminders come from NtfyCtrl's timer or a systemd user timer instead of Android's alarms; neither can
+wake a suspended phone by itself, so a reminder due while the phone sleeps comes as soon as it wakes
+up (and is skipped once it's too late to matter). Without NtfyCtrl, a reminder is posted by a
+short-lived `binctrl --remind`, so whether tapping it after that process has ended opens BinCtrl
+depends on Phosh; with NtfyCtrl it always does. Adding the calendar goes through an .ics file that
+DateCtrl imports (it asks which calendar) rather than writing into the calendar storage behind your
+back. Waste collection has no file type or link scheme to be the default app for, so BinCtrl has no
+"Use as default" setting. Addresses in the Brussels-Capital Region have no collections in Recycle!'s
+data (Bruxelles-Propreté publishes its own calendar), so BinCtrl can't show them.
+
+## Building
+
+See [DEVELOPMENT.md](DEVELOPMENT.md) for building from source.
 
 ## Data and credits
 
@@ -116,21 +153,6 @@ BinCtrl, made from the postal code data of [GeoNames](https://www.geonames.org/)
 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), with the other languages' names of
 larger towns added (`data/places-be.tsv`, made by `scripts/make-places.py`). The search happens on
 the phone; only the postcodes found are sent to Recycle!.
-
-## Building
-
-See [DEVELOPMENT.md](DEVELOPMENT.md) for building from source.
-
-## Built by GitHub
-
-**Built by GitHub, not on a personal computer.** Releases are built by [GitHub Actions](.github/workflows/ci.yml)
-from the code in this repository, natively on aarch64 in Alpine edge, after the tests pass; the job that
-builds has no secrets and the job that publishes runs none of the app's code.
-
-**Check a download.** Compare `sha256sum BinCtrl-Linux-<version>-aarch64-alpine.tar.gz` with the SHA-256 in
-the release notes, and check where it was built with the [GitHub CLI](https://cli.github.com/):
-`gh attestation verify BinCtrl-Linux-<version>-aarch64-alpine.tar.gz -R VoidedKN0X/BinCtrl-Linux --signer-workflow VoidedKN0X/ctrl-apk/.github/workflows/app-release.yml`
-(the release workflow is shared by all Ctrl apps and lives in the Ctrl apk repository).
 
 ## The Ctrl series
 
@@ -191,20 +213,6 @@ Native apps for self-hosted services and everyday tools, all with the same desig
 | WakeCtrl | Keep the screen awake, per app or while charging | [WakeCtrl](https://github.com/VoidedKN0X/WakeCtrl) | – |
 | WrtCtrl | Manage your OpenWrt router | [WrtCtrl](https://github.com/VoidedKN0X/WrtCtrl) | [WrtCtrl-Linux](https://github.com/VoidedKN0X/WrtCtrl-Linux) |
 
-## Licence
+## License
 
 GNU General Public License v3.0 only (see LICENSE).
-
-## Not possible on Phosh
-
-Phosh has no home-screen widgets, so there is no "next collection" widget; the reminders are the way
-to see it without opening the app. Linux has no exact-alarm service an app can hand a time to, so
-reminders come from NtfyCtrl's timer or a systemd user timer instead of Android's alarms; neither can
-wake a suspended phone by itself, so a reminder due while the phone sleeps comes as soon as it wakes
-up (and is skipped once it's too late to matter). Without NtfyCtrl, a reminder is posted by a
-short-lived `binctrl --remind`, so whether tapping it after that process has ended opens BinCtrl
-depends on Phosh; with NtfyCtrl it always does. Adding the calendar goes through an .ics file that
-DateCtrl imports (it asks which calendar) rather than writing into the calendar storage behind your
-back. Waste collection has no file type or link scheme to be the default app for, so BinCtrl has no
-"Use as default" setting. Addresses in the Brussels-Capital Region have no collections in Recycle!'s
-data (Bruxelles-Propreté publishes its own calendar), so BinCtrl can't show them.
