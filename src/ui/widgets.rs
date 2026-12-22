@@ -452,7 +452,8 @@ pub fn every(owner: &impl IsA<gtk::Widget>, every: u32, tick: impl Fn() + 'stati
     }
     glib::timeout_add_seconds_local(every, move || {
         let Some(w) = weak.upgrade() else { return glib::ControlFlow::Break };
-        let visible = w.is_mapped() && w.root().and_downcast::<gtk::Window>().is_some_and(|r| r.is_visible());
+        // On screen: mapped, and the window not behind another app or on a locked phone (suspended).
+        let visible = w.is_mapped() && w.root().and_downcast::<gtk::Window>().is_some_and(|r| r.is_visible() && !r.is_suspended());
         if visible && !crate::data::lock::enabled_and_locked() {
             last.set(crate::time::now());
             tick();
