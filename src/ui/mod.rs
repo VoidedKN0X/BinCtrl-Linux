@@ -62,6 +62,7 @@ pub fn open_target(win: &Window, target: &str) {
         "points" => parks::open_points(win),
         "refresh" => home::refresh_selected(win, true),
         "you" => you::open(win),
+        "toast" => win.toast("A message that is long enough to wrap over two lines"),
         "settings" => settings::open(win, false),
         "settings-end" => settings::open(win, true),
         "app-lock" => lock::pin_request(win, lock::Request::Enable, || {}),
