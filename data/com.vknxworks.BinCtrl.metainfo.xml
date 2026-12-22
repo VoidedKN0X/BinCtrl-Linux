@@ -61,6 +61,12 @@
   </screenshots>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.0.7" date="2026-12-22">
+      <description>
+        <p>BinCtrl no longer wakes up to refresh its pages while it is behind another app or the phone is locked.</p>
+      </description>
+      <url type="details">https://github.com/VoidedKN0X/BinCtrl-Linux/releases/tag/v1.0.7</url>
+    </release>
     <release version="1.0.6" date="2026-12-22">
       <description>
         <p>Tapping the tab you are on scrolls back to the top; messages at the bottom wrap instead of being cut off.</p>

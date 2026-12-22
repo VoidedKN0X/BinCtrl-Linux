@@ -4,6 +4,10 @@ What changed in each release of BinCtrl for Linux, newest first. Every release o
 
 This file follows the release list in the app's AppStream metadata (`data/com.vknxworks.BinCtrl.metainfo.xml`), which is what GNOME Software shows.
 
+## v1.0.7 (2026-12-22)
+
+BinCtrl no longer wakes up to refresh its pages while it is behind another app or the phone is locked.
+
 ## v1.0.6 (2026-12-22)
 
 Tapping the tab you are on scrolls back to the top; messages at the bottom wrap instead of being cut off.
