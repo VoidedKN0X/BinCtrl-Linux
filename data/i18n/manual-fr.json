@@ -1,4 +1,5 @@
 {
+"GOOGLE-FREE · TELEMETRY-FREE · AARCH64": "SANS GOOGLE · SANS TÉLÉMÉTRIE · AARCH64",
 "12 hours": "12 heures",
 "24 hours": "24 heures",
 "A file with your addresses and settings. Never your PIN or app lock.": "Un fichier avec vos adresses et vos réglages. Jamais votre code PIN ni le verrouillage.",
@@ -47,12 +48,12 @@
 "Can't reach Recycle!. Check your connection.": "Impossible de joindre Recycle!. Vérifiez votre connexion.",
 "Cancel": "Annuler",
 "Cancelled": "Annulée",
-"Change app PIN": "Modifier le code PIN de l'application",
+"Change app PIN": "Modifier le code PIN",
 "Changed": "Modifiée",
 "Changes": "Changements",
 "Changes, holidays and events come from them through Recycle!": "Les changements, jours fériés et événements viennent d'eux via Recycle!",
 "Checking with Recycle!…": "Vérification auprès de Recycle!…",
-"Choose an app PIN": "Choisissez un code PIN pour l'application",
+"Choose an app PIN": "Choisir un code PIN",
 "Clear saved data": "Effacer les données enregistrées",
 "Cleared": "Effacé",
 "Close": "Fermer",
@@ -311,5 +312,10 @@
 "Run in the background": "Fonctionner en arrière-plan",
 "Lets BinCtrl send the reminders below while it's closed; nothing stays running in between. Off: no reminders.": "Permet à BinCtrl d'envoyer les rappels ci-dessous quand il est fermé ; rien ne reste actif entre-temps. Désactivé : aucun rappel.",
 "Reminders are off while BinCtrl doesn't run in the background.": "Les rappels sont désactivés tant que BinCtrl ne fonctionne pas en arrière-plan.",
-"Place names for finding your town by name (CC BY 4.0)": "Noms de localités pour trouver votre commune par son nom (CC BY 4.0)"
+"Place names for finding your town by name (CC BY 4.0)": "Noms de localités pour trouver votre commune par son nom (CC BY 4.0)",
+"Continue": "Continuer",
+"Delete and reset?": "Supprimer et réinitialiser ?",
+"This can't be undone. Your phone may ask for its password first.": "Cette action est irréversible. Votre téléphone demandera peut-être d'abord son mot de passe.",
+"Delete and reset": "Supprimer et réinitialiser",
+"Not everything could be deleted, so the app lock stays on. Try again.": "Tout n'a pas pu être supprimé : le verrouillage reste actif. Réessayez."
 }

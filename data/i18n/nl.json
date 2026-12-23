@@ -1,4 +1,5 @@
 {
+"GOOGLE-FREE · TELEMETRY-FREE · AARCH64": "GOOGLE-VRIJ · ZONDER TELEMETRIE · AARCH64",
 "12 hours": "12 uur",
 "24 hours": "24 uur",
 "A file with your addresses and settings. Never your PIN or app lock.": "Een bestand met je adressen en instellingen. Nooit je pincode of app-vergrendeling.",
@@ -311,5 +312,10 @@
 "{n} min ago": "{n} min geleden",
 "{n} week": "{n} week",
 "{n} weeks": "{n} weken",
-"{place} · updated {when}": "{place} · bijgewerkt {when}"
+"{place} · updated {when}": "{place} · bijgewerkt {when}",
+"Continue": "Doorgaan",
+"Delete and reset?": "Wissen en resetten?",
+"This can't be undone. Your phone may ask for its password first.": "Dit kan niet ongedaan gemaakt worden. Je telefoon vraagt misschien eerst om zijn wachtwoord.",
+"Delete and reset": "Wissen en resetten",
+"Not everything could be deleted, so the app lock stays on. Try again.": "Niet alles kon gewist worden, dus blijft de app-vergrendeling aan. Probeer opnieuw."
 }

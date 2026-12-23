@@ -5,3 +5,4 @@ pub mod keys;
 pub mod lock;
 pub mod addresses;
 pub mod prefs;
+pub mod reset;

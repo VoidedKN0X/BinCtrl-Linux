@@ -1,4 +1,5 @@
 {
+"GOOGLE-FREE · TELEMETRY-FREE · AARCH64": "SANS GOOGLE · SANS TÉLÉMÉTRIE · AARCH64",
 "12 hours": "12 heures",
 "24 hours": "24 heures",
 "A file with your addresses and settings. Never your PIN or app lock.": "Un fichier avec vos adresses et vos réglages. Jamais votre code PIN ni le verrouillage.",
@@ -47,12 +48,12 @@
 "Can't reach Recycle!. Check your connection.": "Impossible de joindre Recycle!. Vérifiez votre connexion.",
 "Cancel": "Annuler",
 "Cancelled": "Annulée",
-"Change app PIN": "Modifier le code PIN de l'application",
+"Change app PIN": "Modifier le code PIN",
 "Changed": "Modifiée",
 "Changes": "Changements",
 "Changes, holidays and events come from them through Recycle!": "Les changements, jours fériés et événements viennent d'eux via Recycle!",
 "Checking with Recycle!…": "Vérification auprès de Recycle!…",
-"Choose an app PIN": "Choisissez un code PIN pour l'application",
+"Choose an app PIN": "Choisir un code PIN",
 "Clear saved data": "Effacer les données enregistrées",
 "Cleared": "Effacé",
 "Close": "Fermer",
@@ -311,5 +312,10 @@
 "{n} min ago": "il y a {n} min",
 "{n} week": "{n} semaine",
 "{n} weeks": "{n} semaines",
-"{place} · updated {when}": "{place} · mis à jour {when}"
+"{place} · updated {when}": "{place} · mis à jour {when}",
+"Continue": "Continuer",
+"Delete and reset?": "Supprimer et réinitialiser ?",
+"This can't be undone. Your phone may ask for its password first.": "Cette action est irréversible. Votre téléphone demandera peut-être d'abord son mot de passe.",
+"Delete and reset": "Supprimer et réinitialiser",
+"Not everything could be deleted, so the app lock stays on. Try again.": "Tout n'a pas pu être supprimé : le verrouillage reste actif. Réessayez."
 }
