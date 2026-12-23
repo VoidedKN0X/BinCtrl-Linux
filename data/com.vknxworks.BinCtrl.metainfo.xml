@@ -13,14 +13,38 @@
   </developer>
   <description>
     <p>BinCtrl is the waste collection calendar for Belgium. It reads the same public Recycle! data the recycleapp.be web app uses, for every municipality whose waste company publishes its calendar through Recycle!, and replaces the Recycle! app on a Linux phone.</p>
+    <p xml:lang="nl">BinCtrl is de afvalkalender voor België. Het leest dezelfde openbare Recycle!-gegevens als de webapp recycleapp.be, voor elke gemeente waarvan het afvalbedrijf zijn kalender via Recycle! publiceert, en vervangt de Recycle!-app op een Linux-telefoon.</p>
+    <p xml:lang="fr">BinCtrl est le calendrier des collectes de déchets pour la Belgique. Il lit les mêmes données publiques Recycle! que l'app web recycleapp.be, pour chaque commune dont l'intercommunale publie son calendrier via Recycle!, et remplace l'app Recycle! sur un téléphone Linux.</p>
+    <p xml:lang="de">BinCtrl ist der Abfallkalender für Belgien. Es liest dieselben öffentlichen Recycle!-Daten wie die Web-App recycleapp.be, für jede Gemeinde, deren Entsorger seinen Kalender über Recycle! veröffentlicht, und ersetzt die Recycle!-App auf einem Linux-Telefon.</p>
     <p>Written natively in Rust with GTK 4 and libadwaita for postmarketOS and other Linux phones with Phosh: no Android runtime, no emulation, no web view.</p>
+    <p xml:lang="nl">Rechtstreeks in Rust geschreven met GTK 4 en libadwaita, voor postmarketOS en andere Linux-telefoons met Phosh: geen Android-runtime, geen emulatie, geen webweergave.</p>
+    <p xml:lang="fr">Écrit nativement en Rust avec GTK 4 et libadwaita pour postmarketOS et les autres téléphones Linux avec Phosh : ni environnement Android, ni émulation, ni vue web.</p>
+    <p xml:lang="de">Nativ in Rust mit GTK 4 und libadwaita geschrieben, für postmarketOS und andere Linux-Telefone mit Phosh: keine Android-Laufzeit, keine Emulation, keine Webansicht.</p>
     <ul>
       <li>Your addresses, with the upcoming collections and a calendar</li>
+      <li xml:lang="nl">Je adressen, met de komende ophalingen en een kalender</li>
+      <li xml:lang="fr">Vos adresses, avec les prochaines collectes et un calendrier</li>
+      <li xml:lang="de">Deine Adressen, mit den nächsten Abholungen und einem Kalender</li>
       <li>Reminders the evening before or the morning of a collection</li>
+      <li xml:lang="nl">Herinneringen de avond voordien of op de ochtend van een ophaling</li>
+      <li xml:lang="fr">Rappels la veille au soir ou le matin d'une collecte</li>
+      <li xml:lang="de">Erinnerungen am Abend vorher oder am Morgen einer Abholung</li>
       <li>A sorting guide and the recycling parks near you</li>
+      <li xml:lang="nl">Een sorteergids en de recyclageparken in je buurt</li>
+      <li xml:lang="fr">Un guide de tri et les recyparcs près de chez vous</li>
+      <li xml:lang="de">Ein Sortierratgeber und die Recyclinghöfe in deiner Nähe</li>
       <li>Collections in your own calendar app</li>
+      <li xml:lang="nl">Ophalingen in je eigen agenda-app</li>
+      <li xml:lang="fr">Les collectes dans votre propre app d'agenda</li>
+      <li xml:lang="de">Abholungen in deiner eigenen Kalender-App</li>
       <li>Works offline once the calendar is loaded</li>
+      <li xml:lang="nl">Werkt offline zodra de kalender geladen is</li>
+      <li xml:lang="fr">Fonctionne hors ligne une fois le calendrier chargé</li>
+      <li xml:lang="de">Funktioniert offline, sobald der Kalender geladen ist</li>
       <li>App lock, in English, Dutch, French and German</li>
+      <li xml:lang="nl">App-vergrendeling, in het Engels, Nederlands, Frans en Duits</li>
+      <li xml:lang="fr">Verrouillage de l'app, en anglais, néerlandais, français et allemand</li>
+      <li xml:lang="de">App-Sperre, auf Englisch, Niederländisch, Französisch und Deutsch</li>
     </ul>
   </description>
   <launchable type="desktop-id">com.vknxworks.BinCtrl.desktop</launchable>

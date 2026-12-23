@@ -90,8 +90,8 @@ Phosh phone:
 
 Then unpack the release tarball and run its installer (no root, installs into `~/.local`):
 
-    tar -xzf BinCtrl-Linux-1.0.0-aarch64-alpine.tar.gz
-    sh BinCtrl-Linux-1.0.0-aarch64-alpine/install.sh
+    tar -xzf BinCtrl-Linux-<version>-aarch64-alpine.tar.gz
+    sh BinCtrl-Linux-<version>-aarch64-alpine/install.sh
 
 `sh install.sh --uninstall` removes BinCtrl with its reminder timer and NtfyCtrl registration (your
 addresses in `~/.config/binctrl` stay until you delete that folder).
