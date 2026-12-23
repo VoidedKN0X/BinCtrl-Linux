@@ -33,7 +33,6 @@
 "Ask for an app PIN (and optionally your fingerprint) when opening BinCtrl": "Vraag een app-pincode (en eventueel je vingerafdruk) bij het openen van BinCtrl",
 "At": "Om",
 "At least {a0} digits, different from your phone's PIN.": "Minstens {a0} cijfers, anders dan de pincode van je telefoon.",
-"At least {a0} digits, different from your phone's PIN. If you forget it, BinCtrl will have to remove your addresses.": "Minstens {a0} cijfers, anders dan de pincode van je telefoon. Vergeet je hem, dan moet BinCtrl je adressen verwijderen.",
 "At least {a0} digits, separate from your phone's PIN": "Minstens {a0} cijfers, los van de pincode van je telefoon",
 "Aug": "aug",
 "August": "augustus",
@@ -202,7 +201,6 @@
 "Reminders for {n} of {all}": "Herinneringen voor {n} van {all}",
 "Reminders, calendar app, appearance, app lock": "Herinneringen, agenda-app, weergave, app-vergrendeling",
 "Remove": "Verwijderen",
-"Remove addresses and reset": "Adressen verwijderen en resetten",
 "Remove {address}?": "{address} verwijderen?",
 "Rename": "Naam wijzigen",
 "Replaces your addresses and settings, after you confirm": "Vervangt je adressen en instellingen, nadat je bevestigt",
@@ -238,7 +236,6 @@
 "Sunday": "Zondag",
 "Support BinCtrl": "Steun BinCtrl",
 "That isn't a BinCtrl backup": "Dat is geen BinCtrl-back-up",
-"The PIN can't be recovered. BinCtrl will remove your addresses and turn the app lock off; your settings stay. If your phone has a fingerprint set up, you'll confirm with it first.": "De pincode kan niet worden hersteld. BinCtrl verwijdert je adressen en zet de app-vergrendeling uit; je instellingen blijven. Heeft je telefoon een vingerafdruk ingesteld, dan bevestig je eerst daarmee.",
 "The PINs didn't match. Start again.": "De pincodes kwamen niet overeen. Begin opnieuw.",
 "The evening before": "De avond ervoor",
 "The morning of": "Die ochtend zelf",
@@ -314,8 +311,10 @@
 "{n} weeks": "{n} weken",
 "{place} · updated {when}": "{place} · bijgewerkt {when}",
 "Continue": "Doorgaan",
-"Delete and reset?": "Wissen en resetten?",
-"This can't be undone. Your phone may ask for its password first.": "Dit kan niet ongedaan gemaakt worden. Je telefoon vraagt misschien eerst om zijn wachtwoord.",
-"Delete and reset": "Wissen en resetten",
-"Not everything could be deleted, so the app lock stays on. Try again.": "Niet alles kon gewist worden, dus blijft de app-vergrendeling aan. Probeer opnieuw."
+"Not everything could be deleted, so the app lock stays on. Try again.": "Niet alles kon gewist worden, dus blijft de app-vergrendeling aan. Probeer opnieuw.",
+"The PIN can't be recovered. The app lock can only go together with everything it protects. On this phone, BinCtrl erases:\n\n• your addresses and their calendars\n• your reminders and which waste they are for\n• BinCtrl's other settings\n\nBinCtrl then starts again, as if it was just installed. You'll confirm with your phone's password first.": "De pincode kan niet worden hersteld. De app-vergrendeling kan alleen weg samen met alles wat ze beschermt. Op deze telefoon wist BinCtrl:\n\n• je adressen en hun kalenders\n• je herinneringen en voor welk afval ze zijn\n• de andere instellingen van BinCtrl\n\nDaarna start BinCtrl opnieuw, alsof het net geïnstalleerd is. Je bevestigt eerst met het wachtwoord van je telefoon.",
+"This can't be undone. BinCtrl starts again, as if it was just installed.": "Dit kan niet ongedaan gemaakt worden. BinCtrl start opnieuw, alsof het net geïnstalleerd is.",
+"Erase it for good?": "Definitief wissen?",
+"Erase everything": "Alles wissen",
+"At least {a0} digits, different from your phone's PIN. If you forget it, the only way on is to erase everything in BinCtrl.": "Minstens {a0} cijfers, anders dan de pincode van je telefoon. Vergeet je ze, dan kun je alleen verder door alles in BinCtrl te wissen."
 }

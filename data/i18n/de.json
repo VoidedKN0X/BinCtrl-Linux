@@ -33,7 +33,6 @@
 "Ask for an app PIN (and optionally your fingerprint) when opening BinCtrl": "Beim Öffnen von BinCtrl nach einer App-PIN (und optional deinem Fingerabdruck) fragen",
 "At": "Um",
 "At least {a0} digits, different from your phone's PIN.": "Mindestens {a0} Ziffern, anders als die PIN deines Handys.",
-"At least {a0} digits, different from your phone's PIN. If you forget it, BinCtrl will have to remove your addresses.": "Mindestens {a0} Ziffern, anders als die PIN deines Telefons. Wenn du sie vergisst, muss BinCtrl deine Adressen löschen.",
 "At least {a0} digits, separate from your phone's PIN": "Mindestens {a0} Ziffern, getrennt von der PIN deines Smartphones",
 "Aug": "Aug.",
 "August": "August",
@@ -202,7 +201,6 @@
 "Reminders for {n} of {all}": "Erinnerungen für {n} von {all}",
 "Reminders, calendar app, appearance, app lock": "Erinnerungen, Kalender-App, Darstellung, App-Sperre",
 "Remove": "Entfernen",
-"Remove addresses and reset": "Adressen löschen und zurücksetzen",
 "Remove {address}?": "{address} entfernen?",
 "Rename": "Umbenennen",
 "Replaces your addresses and settings, after you confirm": "Ersetzt deine Adressen und Einstellungen, nachdem du bestätigst",
@@ -238,7 +236,6 @@
 "Sunday": "Sonntag",
 "Support BinCtrl": "BinCtrl unterstützen",
 "That isn't a BinCtrl backup": "Das ist keine BinCtrl-Sicherung",
-"The PIN can't be recovered. BinCtrl will remove your addresses and turn the app lock off; your settings stay. If your phone has a fingerprint set up, you'll confirm with it first.": "Die PIN kann nicht wiederhergestellt werden. BinCtrl löscht deine Adressen und schaltet die App-Sperre aus; deine Einstellungen bleiben. Wenn dein Telefon einen Fingerabdruck eingerichtet hat, bestätigst du zuerst damit.",
 "The PINs didn't match. Start again.": "Die PINs stimmen nicht überein. Fang noch einmal an.",
 "The evening before": "Am Vorabend",
 "The morning of": "Am Morgen selbst",
@@ -314,8 +311,10 @@
 "{n} weeks": "{n} Wochen",
 "{place} · updated {when}": "{place} · aktualisiert {when}",
 "Continue": "Weiter",
-"Delete and reset?": "Löschen und zurücksetzen?",
-"This can't be undone. Your phone may ask for its password first.": "Das lässt sich nicht rückgängig machen. Dein Smartphone fragt vielleicht zuerst nach seinem Passwort.",
-"Delete and reset": "Zurücksetzen",
-"Not everything could be deleted, so the app lock stays on. Try again.": "Es konnte nicht alles gelöscht werden, daher bleibt die App-Sperre an. Versuche es noch einmal."
+"Not everything could be deleted, so the app lock stays on. Try again.": "Es konnte nicht alles gelöscht werden, daher bleibt die App-Sperre an. Versuche es noch einmal.",
+"The PIN can't be recovered. The app lock can only go together with everything it protects. On this phone, BinCtrl erases:\n\n• your addresses and their calendars\n• your reminders and which waste they are for\n• BinCtrl's other settings\n\nBinCtrl then starts again, as if it was just installed. You'll confirm with your phone's password first.": "Die PIN lässt sich nicht wiederherstellen. Die App-Sperre kann nur zusammen mit allem verschwinden, was sie schützt. Auf diesem Telefon löscht BinCtrl:\n\n• deine Adressen und ihre Kalender\n• deine Erinnerungen und für welchen Abfall sie sind\n• die übrigen Einstellungen von BinCtrl\n\nBinCtrl startet danach neu, wie frisch installiert. Du bestätigst zuerst mit dem Passwort deines Telefons.",
+"This can't be undone. BinCtrl starts again, as if it was just installed.": "Das lässt sich nicht rückgängig machen. BinCtrl startet neu, wie frisch installiert.",
+"Erase it for good?": "Endgültig löschen?",
+"Erase everything": "Alles löschen",
+"At least {a0} digits, different from your phone's PIN. If you forget it, the only way on is to erase everything in BinCtrl.": "Mindestens {a0} Ziffern, anders als die PIN deines Handys. Vergisst du sie, geht es nur weiter, wenn du alles in BinCtrl löschst."
 }

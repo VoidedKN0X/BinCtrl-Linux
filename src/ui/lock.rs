@@ -357,12 +357,12 @@ fn forgot_pin(win: &Window, p: &Rc<Pad>) {
     crate::ui::widgets::confirm(
         win,
         t("Forgot your PIN?"),
-        Some(t("The PIN can't be recovered. BinCtrl will remove your addresses and turn the app lock off; your settings stay. If your phone has a fingerprint set up, you'll confirm with it first.")),
+        Some(t("The PIN can't be recovered. The app lock can only go together with everything it protects. On this phone, BinCtrl erases:\n\n• your addresses and their calendars\n• your reminders and which waste they are for\n• BinCtrl's other settings\n\nBinCtrl then starts again, as if it was just installed. You'll confirm with your phone's password first.")),
         t("Continue"),
         true,
         move || {
             let p = p.clone();
-            crate::ui::widgets::confirm(&win2, t("Delete and reset?"), Some(t("This can't be undone. Your phone may ask for its password first.")), t("Delete and reset"), true, move || {
+            crate::ui::widgets::confirm(&win2, t("Erase it for good?"), Some(t("This can't be undone. BinCtrl starts again, as if it was just installed.")), t("Erase everything"), true, move || {
                 let p = p.clone();
                 rt::spawn_local(async move {
                     // Only the phone's owner may reset it: the phone's own password, through its polkit prompt.
@@ -392,7 +392,7 @@ pub enum Request {
 /// confirm it to turn the lock off. `done` runs after success.
 pub fn pin_request(win: &Window, req: Request, done: impl Fn() + 'static) {
     let (title, intro) = match req {
-        Request::Enable => (t("Choose an app PIN"), f("At least {a0} digits, different from your phone's PIN. If you forget it, BinCtrl will have to remove your addresses.", &[("a0", &lock::PIN_MIN)])),
+        Request::Enable => (t("Choose an app PIN"), f("At least {a0} digits, different from your phone's PIN. If you forget it, the only way on is to erase everything in BinCtrl.", &[("a0", &lock::PIN_MIN)])),
         Request::Change => (t("Change app PIN"), f("At least {a0} digits, different from your phone's PIN.", &[("a0", &lock::PIN_MIN)])),
         Request::Disable => (t("Turn off app lock"), t("Enter your app PIN to turn the lock off.").to_string()),
     };
