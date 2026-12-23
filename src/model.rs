@@ -63,6 +63,8 @@ pub struct Fraction {
     /// The logo (asset path, "public/…png"), the regular one and the one for dark fills.
     pub logo: String,
     pub logo_reversed: String,
+    /// What the logo stands for ("Large household waste (request)"): often says more than the translated name.
+    pub logo_name: Names,
 }
 
 impl Fraction {
@@ -96,6 +98,7 @@ impl Fraction {
             text_color: valid_hex(&s(&["colors", "text"])).unwrap_or_default(),
             logo: logo("regular"),
             logo_reversed: logo("reversed"),
+            logo_name: Names::from_json(v.get("logo").and_then(|l| l.get("name"))),
         })
     }
 }
@@ -425,6 +428,16 @@ impl AddressData {
     }
     pub fn fraction(&self, id: &str) -> Option<&Fraction> {
         self.fractions.get(id)
+    }
+    /// The fraction with its logo's name from the guide: the collections' answer leaves that out.
+    pub fn fraction_named(&self, id: &str) -> Option<Fraction> {
+        let mut f = self.fraction(id)?.clone();
+        if f.logo_name.is_empty() {
+            if let Some(g) = self.guide.iter().find(|g| g.fraction.id == id) {
+                f.logo_name = g.fraction.logo_name.clone();
+            }
+        }
+        Some(f)
     }
     /// The days from `from` on that have something, in order.
     pub fn days_from(&self, from: Date) -> Vec<Date> {

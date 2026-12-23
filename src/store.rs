@@ -233,9 +233,9 @@ pub fn all_fractions() -> Vec<crate::model::Fraction> {
         if let Some(d) = data(&a.id) {
             // Only fractions that are actually collected at the door.
             let collected: HashSet<&str> = d.collections.iter().map(|c| c.fraction.as_str()).collect();
-            for (id, f) in &d.fractions {
-                if collected.contains(id.as_str()) {
-                    seen.entry(id.clone()).or_insert_with(|| f.clone());
+            for id in d.fractions.keys().filter(|id| collected.contains(id.as_str()) && !seen.contains_key(*id)).cloned().collect::<Vec<_>>() {
+                if let Some(f) = d.fraction_named(&id) {
+                    seen.insert(id, f);
                 }
             }
         }

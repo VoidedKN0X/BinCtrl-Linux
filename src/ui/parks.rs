@@ -98,7 +98,7 @@ fn render(win: &Window, body: &gtk::Box) {
         names.append(&gtk::Label::builder().label(p.name.get()).xalign(0.0).wrap(true).css_classes(["fraction-name"]).build());
         names.append(&gtk::Label::builder().label(p.address()).xalign(0.0).wrap(true).css_classes(["tile-sub"]).build());
         if !st.is_empty() {
-            names.append(&gtk::Label::builder().label(&st).xalign(0.0).css_classes(if open { ["tile-sub", "ok-text"] } else { ["tile-sub", "muted"] }).build());
+            names.append(&gtk::Label::builder().label(&st).xalign(0.0).wrap(true).css_classes(if open { ["tile-sub", "ok-text"] } else { ["tile-sub", "muted"] }).build());
         }
         row.append(&names);
         row.append(&gtk::Image::from_icon_name("go-next-symbolic"));
@@ -151,7 +151,7 @@ pub fn open_point(win: &Window, p: &Point) {
     head.append(&gtk::Label::builder().label(if kind.is_empty() { addr } else { format!("{kind} · {addr}") }).xalign(0.0).wrap(true).css_classes(["dim-label"]).build());
     let (st, open) = status(p);
     if !st.is_empty() {
-        head.append(&gtk::Label::builder().label(&st).xalign(0.0).css_classes(if open { ["ok-text"] } else { ["muted"] }).build());
+        head.append(&gtk::Label::builder().label(&st).xalign(0.0).wrap(true).css_classes(if open { ["ok-text"] } else { ["muted"] }).build());
     }
     body.append(&head);
     let (w, p2) = (win.clone(), p.clone());

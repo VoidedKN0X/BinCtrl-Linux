@@ -166,7 +166,7 @@ pub fn tab(win: &Window) -> gtk::Widget {
 }
 
 /// Every leaf of a fraction's tree (the nodes that say what goes in), with the path to it.
-fn leaves<'a>(nodes: &'a [GuideNode], path: &mut Vec<&'a GuideNode>, out: &mut Vec<Vec<&'a GuideNode>>) {
+pub fn leaves<'a>(nodes: &'a [GuideNode], path: &mut Vec<&'a GuideNode>, out: &mut Vec<Vec<&'a GuideNode>>) {
     for n in nodes {
         path.push(n);
         if n.children.is_empty() {
@@ -196,7 +196,8 @@ fn render(win: &Window, body: &gtk::Box, query: &str) {
         return;
     }
     let g = widgets::Group::new(Some(t("Fractions"))).with_footer(t("As your waste company sorts them. Tap one to see what goes in and what doesn't."));
-    for (i, gf) in d.guide.iter().enumerate() {
+    for (i, apart) in crate::doubles::entries(&d.guide) {
+        let gf = &d.guide[i];
         let row = gtk::Box::new(gtk::Orientation::Horizontal, 14);
         row.add_css_class("collection-row");
         row.append(&logos::badge(&gf.fraction, 40));
@@ -204,6 +205,9 @@ fn render(win: &Window, body: &gtk::Box, query: &str) {
         names.set_hexpand(true);
         names.set_valign(gtk::Align::Center);
         names.append(&gtk::Label::builder().label(gf.fraction.name.get()).xalign(0.0).wrap(true).css_classes(["fraction-name"]).build());
+        if let Some(a) = &apart {
+            names.append(&gtk::Label::builder().label(a).xalign(0.0).wrap(true).wrap_mode(gtk::pango::WrapMode::WordChar).lines(2).ellipsize(gtk::pango::EllipsizeMode::End).css_classes(["tile-sub"]).build());
+        }
         let n = count_leaves(gf);
         if n > 1 {
             names.append(&gtk::Label::builder().label(crate::i18n::p("{n} kind", "{n} kinds", n as i64, &[])).xalign(0.0).css_classes(["tile-sub"]).build());
@@ -219,7 +223,9 @@ fn render(win: &Window, body: &gtk::Box, query: &str) {
 fn search_results(win: &Window, body: &gtk::Box, d: &Rc<AddressData>, q: &str) {
     let mut yes = vec![];
     let mut no = vec![];
-    for (fi, gf) in d.guide.iter().enumerate() {
+    let entries = crate::doubles::entries(&d.guide);
+    for (fi, _) in &entries {
+        let (fi, gf) = (*fi, &d.guide[*fi]);
         let mut list = vec![];
         leaves(&gf.nodes, &mut vec![], &mut list);
         for (li, path) in list.iter().enumerate() {
@@ -255,7 +261,8 @@ fn search_results(win: &Window, body: &gtk::Box, d: &Rc<AddressData>, q: &str) {
             names.set_hexpand(true);
             names.set_valign(gtk::Align::Center);
             let title = path.iter().map(|n| n.title.get()).filter(|s| !s.is_empty() && *s != gf.fraction.name.get()).collect::<Vec<_>>().join(" › ");
-            let line = if title.is_empty() { gf.fraction.name.get() } else { format!("{} › {title}", gf.fraction.name.get()) };
+            let apart = entries.iter().find(|(i, _)| *i == fi).and_then(|(_, a)| a.clone()).filter(|a| *a != title);
+            let line = [Some(gf.fraction.name.get()), apart, Some(title).filter(|t| !t.is_empty())].into_iter().flatten().collect::<Vec<_>>().join(" › ");
             names.append(&gtk::Label::builder().label(line).xalign(0.0).wrap(true).css_classes(["fraction-name"]).build());
             let hint = snippet(&if warn { plain(&leaf.excludes.get()) } else { plain(&leaf.includes.get()) }, q);
             if !hint.is_empty() {
@@ -296,7 +303,7 @@ pub fn open_fraction_at(win: &Window, i: usize) {
     open_list(win, &gf.fraction, &gf.fraction.name.get(), &gf.nodes);
 }
 
-fn node_title(n: &GuideNode) -> String {
+pub fn node_title(n: &GuideNode) -> String {
     let t2 = n.title.get();
     if t2.is_empty() { n.subtitle.get() } else { t2 }
 }

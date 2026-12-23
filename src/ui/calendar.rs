@@ -86,7 +86,10 @@ fn render(win: &Window, body: &gtk::Box, month: &Rc<Cell<Date>>, selected: &Rc<C
     nav.set_margin_start(20);
     nav.set_margin_end(20);
     nav.set_margin_top(4);
-    nav.append(&gtk::Label::builder().label(time::month_title(m)).xalign(0.0).hexpand(true).css_classes(["month-title"]).build());
+    // At large text "Today" goes under the month's name instead of pushing the arrows off the screen.
+    let head = adw::WrapBox::builder().child_spacing(8).line_spacing(4).justify(adw::JustifyMode::Spread).justify_last_line(true).hexpand(true).valign(gtk::Align::Center).build();
+    head.append(&gtk::Label::builder().label(time::month_title(m)).xalign(0.0).css_classes(["month-title"]).build());
+    nav.append(&head);
     if m != today.first_of_month() {
         let (mo, s, r) = (month.clone(), selected.clone(), refill.clone());
         let tb = widgets::secondary(t("Today"), None, move |_| {
@@ -95,7 +98,8 @@ fn render(win: &Window, body: &gtk::Box, month: &Rc<Cell<Date>>, selected: &Rc<C
             r();
         });
         tb.set_valign(gtk::Align::Center);
-        nav.append(&tb);
+        tb.set_halign(gtk::Align::Start);
+        head.append(&tb);
     }
     let prev = widgets::square_button("go-previous-symbolic", t("Previous month"), {
         let (mo, s, r) = (month.clone(), selected.clone(), refill.clone());
@@ -237,12 +241,17 @@ fn render(win: &Window, body: &gtk::Box, month: &Rc<Cell<Date>>, selected: &Rc<C
     }
     if !seen.is_empty() {
         let lg = gtk::FlowBox::builder().selection_mode(gtk::SelectionMode::None).min_children_per_line(2).max_children_per_line(3).column_spacing(8).row_spacing(8).build();
-        for id in &seen {
-            let Some(fr) = d.fraction(id) else { continue };
-            let n = d.collections.iter().filter(|c| &c.fraction == id && !c.is_cancelled() && c.day().is_some_and(|x| x.first_of_month() == m)).count();
+        let list: Vec<_> = seen.iter().filter_map(|id| d.fraction_named(id)).collect();
+        for c in crate::doubles::choices(&list, |_| String::new()) {
+            let n = d.collections.iter().filter(|x| c.ids.contains(&x.fraction) && !x.is_cancelled() && x.day().is_some_and(|x| x.first_of_month() == m)).count();
             let item = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-            item.append(&logos::badge(fr, 24));
-            item.append(&gtk::Label::builder().label(format!("{} ({n})", fr.name.get())).xalign(0.0).ellipsize(gtk::pango::EllipsizeMode::End).css_classes(["legend-label"]).build());
+            item.append(&logos::badge(&c.fraction, 24));
+            let names = gtk::Box::builder().orientation(gtk::Orientation::Vertical).valign(gtk::Align::Center).build();
+            names.append(&gtk::Label::builder().label(format!("{} ({n})", c.fraction.name.get())).xalign(0.0).wrap(true).wrap_mode(gtk::pango::WrapMode::WordChar).lines(2).ellipsize(gtk::pango::EllipsizeMode::End).css_classes(["legend-label"]).build());
+            if let Some(a) = &c.apart {
+                names.append(&gtk::Label::builder().label(a).xalign(0.0).wrap(true).wrap_mode(gtk::pango::WrapMode::WordChar).lines(2).ellipsize(gtk::pango::EllipsizeMode::End).css_classes(["tile-sub"]).build());
+            }
+            item.append(&names);
             lg.append(&item);
         }
         let g = widgets::Group::new(Some(t("This month")));

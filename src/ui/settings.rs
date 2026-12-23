@@ -94,22 +94,25 @@ fn fill(win: &Window, body: &gtk::Box) {
     body.append(&g.root);
 
     // Per fraction.
-    let fractions = crate::store::all_fractions();
-    if !fractions.is_empty() {
+    // Two with the same name: what sets them apart, else where they're collected.
+    let choices = crate::doubles::choices(&crate::store::all_fractions(), |id| {
+        let at = |a: &&addresses::Address| crate::store::data(&a.id).is_some_and(|d| d.collections.iter().any(|c| c.fraction == id));
+        addresses::get().list.iter().filter(at).map(|a| a.title()).collect::<Vec<_>>().join(", ")
+    });
+    if !choices.is_empty() {
         let g = Group::new(Some(t("Remind me about"))).with_footer(t("Fractions you put out yourself. Turned off, they still show in the calendar."));
-        for fr in fractions {
-            let id = fr.id.clone();
-            let on = !p.muted_fractions.contains(&fr.id);
-            let r = widgets::switch_row(&fr.name.get(), None, None, on, move |v| {
-                let id = id.clone();
+        for c in choices {
+            let on = c.ids.iter().any(|id| !p.muted_fractions.contains(id));
+            let ids = c.ids.clone();
+            let r = widgets::switch_row(&c.fraction.name.get(), c.apart.as_deref(), None, on, move |v| {
                 prefs::update(|p| {
-                    p.muted_fractions.retain(|x| *x != id);
+                    p.muted_fractions.retain(|x| !ids.contains(x));
                     if !v {
-                        p.muted_fractions.push(id);
+                        p.muted_fractions.extend(ids.iter().cloned());
                     }
                 });
             });
-            r.add_prefix(&crate::logos::badge(&fr, 32));
+            r.add_prefix(&crate::logos::badge(&c.fraction, 32));
             g.add(&r);
         }
         g.add(&widgets::switch_row(t("Events"), Some(t("Special collections and campaigns of your waste company")), Some("dialog-information-symbolic"), p.remind_events, |v| {

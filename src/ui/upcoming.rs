@@ -208,7 +208,7 @@ fn render(win: &Window, body: &gtk::Box) {
             names.append(&gtk::Label::builder().label(format!("{} · {line}", fr.name.get())).xalign(0.0).wrap(true).css_classes(["fraction-name"]).build());
             let why = c.reason.get();
             if !why.is_empty() {
-                names.append(&gtk::Label::builder().label(why).xalign(0.0).css_classes(["tile-sub", "changed-text"]).build());
+                names.append(&gtk::Label::builder().label(why).xalign(0.0).wrap(true).css_classes(["tile-sub", "changed-text"]).build());
             }
             row.append(&names);
             let day = c.day().unwrap_or(today);
@@ -252,10 +252,10 @@ fn hero(d: &AddressData, day: Date, today: Date) -> gtk::Widget {
     let b = gtk::Box::new(gtk::Orientation::Vertical, 6);
     b.append(&widgets::label(t("Next collection")));
     let when = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-    when.append(&gtk::Label::builder().label(time::relative_day(day, today)).xalign(0.0).css_classes(["hero-day"]).build());
+    when.append(&gtk::Label::builder().label(time::relative_day(day, today)).xalign(0.0).wrap(true).css_classes(["hero-day"]).build());
     b.append(&when);
     let sub = if day.days() - today.days() >= 2 { format!("{} · {}", time::date_long(day), time::in_days(day.days() - today.days())) } else { time::date_long(day) };
-    b.append(&gtk::Label::builder().label(sub).xalign(0.0).css_classes(["tile-sub"]).build());
+    b.append(&gtk::Label::builder().label(sub).xalign(0.0).wrap(true).css_classes(["tile-sub"]).build());
     let list = gtk::FlowBox::builder().selection_mode(gtk::SelectionMode::None).min_children_per_line(1).max_children_per_line(2).column_spacing(10).row_spacing(10).homogeneous(false).margin_top(10).build();
     for c in d.on(day).into_iter().filter(|c| !c.is_cancelled() && !c.is_event()) {
         let fr = d.fraction(&c.fraction).cloned().unwrap_or_default();

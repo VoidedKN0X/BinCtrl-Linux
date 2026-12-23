@@ -36,6 +36,7 @@ macro_rules! hook_os {
 
 mod api;
 mod data;
+mod doubles;
 mod i18n;
 mod ics;
 mod logos;
