@@ -4,6 +4,10 @@ What changed in each release of BinCtrl for Linux, newest first. Every release o
 
 This file follows the release list in the app's AppStream metadata (`data/com.vknxworks.BinCtrl.metainfo.xml`), which is what GNOME Software shows.
 
+## v1.0.9 (2026-12-23)
+
+The evening reminder for the bins is no longer lost when NtfyCtrl (1.0.9 or older) wakes BinCtrl just before its time. "Forgot PIN?" now erases everything BinCtrl keeps on this phone and says exactly what goes, as on Android; cut off halfway, it finishes at the next start.
+
 ## v1.0.8 (2026-12-23)
 
 "Forgot PIN?" now asks twice, deletes your addresses and their saved calendars first and takes the lock off last. If the app is stopped halfway, the reset is finished at the next start, before anything is shown. Long messages are no longer cut off with large text.
