@@ -4,6 +4,10 @@ What changed in each release of BinCtrl for Linux, newest first. Every release o
 
 This file follows the release list in the app's AppStream metadata (`data/com.vknxworks.BinCtrl.metainfo.xml`), which is what GNOME Software shows.
 
+## v1.0.10 (2026-12-23)
+
+Two kinds of waste that share one name in your language (such as bulky waste, and bulky waste on request) now say what sets them apart, in Sorting, its search, the reminder settings and "This month". At large text the calendar and the recycling parks fit the screen in every language.
+
 ## v1.0.9 (2026-12-23)
 
 The evening reminder for the bins is no longer lost when NtfyCtrl (1.0.9 or older) wakes BinCtrl just before its time. "Forgot PIN?" now erases everything BinCtrl keeps on this phone and says exactly what goes, as on Android; cut off halfway, it finishes at the next start.
