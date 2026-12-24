@@ -8,6 +8,8 @@ pub mod addresses;
 pub mod calendar;
 pub mod guide;
 pub mod home;
+#[allow(dead_code)] // shared file, not every app uses all of it
+pub mod cover;
 pub mod lock;
 pub mod parks;
 pub mod release;

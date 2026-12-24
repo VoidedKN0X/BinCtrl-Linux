@@ -13,6 +13,7 @@ pub use crate::data::away::expect_return;
 use crate::data::{away, lock, prefs};
 use crate::i18n::{f, t};
 use crate::rt;
+use crate::ui::cover::own;
 use crate::ui::window::Window;
 
 thread_local! {
@@ -58,8 +59,8 @@ fn unlocked(win: &Window) {
     away::here();
     crate::data::reset::cancel();
     SHOWN.with(|s| s.set(false));
-    win.pop_to_root();
     win.show_root();
+    crate::ui::cover::hide(win.widget());
     crate::ui::home::run_pending(win);
 }
 
@@ -343,8 +344,7 @@ pub fn lock_screen(win: &Window) {
         forgot.connect_clicked(move |_| forgot_pin(&win, &p));
     }
     watch_lockout(&p, normal.clone());
-    let page = adw::NavigationPage::builder().title(t("Locked")).can_pop(false).child(&gtk::ScrolledWindow::builder().child(&p.root).hscrollbar_policy(gtk::PolicyType::Never).build()).build();
-    win.nav().push(&page);
+    crate::ui::cover::show(win.widget(), &gtk::ScrolledWindow::builder().child(&p.root).hscrollbar_policy(gtk::PolicyType::Never).build());
     p.root.grab_focus();
     // Offered straight away on every lock, once the window is on screen.
     if bio {
@@ -355,7 +355,7 @@ pub fn lock_screen(win: &Window) {
 
 fn forgot_pin(win: &Window, p: &Rc<Pad>) {
     let (win2, p) = (win.clone(), p.clone());
-    crate::ui::widgets::confirm(
+    own(|| crate::ui::widgets::confirm(
         win,
         t("Forgot your PIN?"),
         Some(t("The PIN can't be recovered. The app lock can only go together with everything it protects. On this phone, BinCtrl erases:\n\n• your addresses and their calendars\n• your reminders and which waste they are for\n• BinCtrl's other settings\n\nBinCtrl then starts again, as if it was just installed. You'll confirm with your phone's password first.")),
@@ -363,7 +363,7 @@ fn forgot_pin(win: &Window, p: &Rc<Pad>) {
         true,
         move || {
             let p = p.clone();
-            crate::ui::widgets::confirm(&win2, t("Erase it for good?"), Some(t("This can't be undone. BinCtrl starts again, as if it was just installed.")), t("Erase everything"), true, move || {
+            own(|| crate::ui::widgets::confirm(&win2, t("Erase it for good?"), Some(t("This can't be undone. BinCtrl starts again, as if it was just installed.")), t("Erase everything"), true, move || {
                 let p = p.clone();
                 rt::spawn_local(async move {
                     // Only the phone's owner may reset it: the phone's own password, through its polkit prompt.
@@ -375,9 +375,9 @@ fn forgot_pin(win: &Window, p: &Rc<Pad>) {
                     crate::data::reset::start();
                     p.set_message(t("Something went wrong"), true);
                 });
-            });
+            }));
         },
-    );
+    ));
 }
 
 // ---------------------------------------------------------------- PIN screens
