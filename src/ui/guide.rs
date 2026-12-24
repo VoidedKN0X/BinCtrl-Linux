@@ -138,6 +138,7 @@ pub fn tab(win: &Window) -> gtk::Widget {
     let outer = gtk::Box::new(gtk::Orientation::Vertical, 0);
     outer.append(&crate::ui::home::address_header(win));
     let entry = gtk::SearchEntry::builder().placeholder_text(t("What do you want to throw away?")).margin_start(20).margin_end(20).margin_top(2).margin_bottom(6).build();
+    entry.update_property(&[gtk::accessible::Property::Label(t("What do you want to throw away?"))]);
     outer.append(&entry);
     ENTRY.with(|e| e.replace(Some(entry.clone())));
     let body = gtk::Box::new(gtk::Orientation::Vertical, 0);

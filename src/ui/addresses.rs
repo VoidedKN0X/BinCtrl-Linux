@@ -106,6 +106,7 @@ where
     let body = gtk::Box::new(gtk::Orientation::Vertical, 8);
     body.append(&gtk::Label::builder().label(step).xalign(0.0).css_classes(["ctrl-label", "group-title"]).margin_top(6).build());
     let entry = gtk::SearchEntry::builder().placeholder_text(placeholder).input_purpose(purpose).margin_start(20).margin_end(20).build();
+    entry.update_property(&[gtk::accessible::Property::Label(placeholder)]);
     body.append(&entry);
     let status = gtk::Label::builder().wrap(true).xalign(0.0).css_classes(["tile-sub"]).margin_start(36).margin_end(36).label(hint).build();
     body.append(&status);
@@ -217,10 +218,12 @@ fn open_number(win: &Window, z: Zipcode, s: Street) {
     body.append(&gtk::Label::builder().label(t("Step 3 of 3 · House number")).xalign(0.0).css_classes(["ctrl-label", "group-title"]).margin_top(6).build());
     body.append(&gtk::Label::builder().label(format!("{}\n{} {}", s.name.get(), z.code, z.city.get())).xalign(0.0).wrap(true).css_classes(["title-3"]).margin_start(20).margin_end(20).build());
     let entry = gtk::Entry::builder().placeholder_text(t("House number")).input_purpose(gtk::InputPurpose::FreeForm).margin_start(20).margin_end(20).margin_top(8).activates_default(true).build();
+    entry.update_property(&[gtk::accessible::Property::Label(t("House number"))]);
     body.append(&entry);
     let status = gtk::Label::builder().wrap(true).xalign(0.0).css_classes(["tile-sub"]).margin_start(36).margin_end(36).label(t("Collections can differ along a street, so the house number counts.")).build();
     body.append(&status);
     let name = gtk::Entry::builder().placeholder_text(t("Name (optional), like Home")).margin_start(20).margin_end(20).margin_top(8).build();
+    name.update_property(&[gtk::accessible::Property::Label(t("Name (optional), like Home"))]);
     body.append(&name);
     let remind = widgets::Group::new(None);
     let sw = widgets::switch_row(t("Reminders for this address"), Some(t("Set the times in Settings")), Some("alarm-symbolic"), addresses::get().list.is_empty() || addresses::get().list.iter().any(|a| a.remind), |_| {});
