@@ -4,6 +4,10 @@ What changed in each release of BinCtrl for Linux, newest first. Every release o
 
 This file follows the release list in the app's AppStream metadata (`data/com.vknxworks.BinCtrl.metainfo.xml`), which is what GNOME Software shows.
 
+## v1.0.12 (2026-12-25)
+
+Security: while BinCtrl is locked, open menus and windows are hidden too. They come back when you unlock it.
+
 ## v1.0.11 (2026-12-24)
 
 With the app lock on, opening the menu of a text field no longer locks the app. A right PIN typed while the keyring doesn't answer yet is no longer called wrong: the app waits for the keyring and then opens. Text fields have a name for screen readers.
