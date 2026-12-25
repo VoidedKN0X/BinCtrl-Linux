@@ -200,7 +200,7 @@ fn render(win: &Window, body: &gtk::Box, month: &Rc<Cell<Date>>, selected: &Rc<C
         b.update_property(&[gtk::accessible::Property::Label(&label)]);
         let (mo, s, r) = (month.clone(), selected.clone(), refill.clone());
         b.connect_clicked(move |_| {
-            widgets::haptic("button-pressed");
+            widgets::haptic(crate::haptic::TOUCH);
             if day.first_of_month() != mo.get() && day >= lo && day <= hi {
                 mo.set(day.first_of_month());
             }

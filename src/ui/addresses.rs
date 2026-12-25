@@ -45,7 +45,7 @@ fn render(win: &Window, body: &gtk::Box) {
         {
             let id = a.id.clone();
             sw.connect_active_notify(move |s| {
-                widgets::haptic(if s.is_active() { "button-pressed" } else { "button-released" });
+                widgets::haptic(if s.is_active() { crate::haptic::ON } else { crate::haptic::OFF });
                 addresses::set_remind(&id, s.is_active());
             });
         }

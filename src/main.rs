@@ -37,6 +37,7 @@ macro_rules! hook_os {
 mod api;
 mod data;
 mod doubles;
+mod haptic;
 mod i18n;
 // (Shared: each app uses the part it needs.)
 #[allow(dead_code)]
