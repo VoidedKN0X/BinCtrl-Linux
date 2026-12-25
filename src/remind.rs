@@ -74,7 +74,7 @@ fn state_path() -> std::path::PathBuf {
 }
 
 fn load_state() -> RemindState {
-    std::fs::read(state_path()).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default()
+    crate::intact::load(&state_path())
 }
 
 fn save_state(s: &RemindState) {

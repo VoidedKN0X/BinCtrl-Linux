@@ -11,6 +11,7 @@ pub mod home;
 #[allow(dead_code)] // shared file, not every app uses all of it
 pub mod cover;
 pub mod lock;
+pub mod unreadable;
 pub mod parks;
 pub mod release;
 pub mod settings;

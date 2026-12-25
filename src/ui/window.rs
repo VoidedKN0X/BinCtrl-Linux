@@ -7,6 +7,7 @@ use std::rc::Rc;
 
 use adw::prelude::*;
 
+use crate::i18n::t;
 use crate::data::lock;
 
 #[derive(Clone)]
@@ -157,5 +158,20 @@ impl Window {
         if lock::enabled() && !lock::is_open() {
             crate::ui::lock::lock_screen(self);
         }
+        tell_unreadable(self.widget());
     }
+}
+
+/// Says once what of the app's own files couldn't be read.
+/// Not behind the app lock: the note stays until it is unlocked (lock.rs asks again then).
+pub fn tell_unreadable(win: &adw::ApplicationWindow) {
+    if crate::ui::cover::shown(win) {
+        return;
+    }
+    let dir = crate::data::prefs::dir();
+    crate::ui::unreadable::tell(win, &[
+        (dir.join("settings.json"), t("Settings: some are back to what they were at the start, so reminders may be off. Check them.")),
+        (dir.join("addresses.json"), t("Addresses: some may be missing. Add them again.")),
+        (crate::data::lock::lost_file(), t("App lock: what it saved was damaged, so the lock is off now. Set a PIN again.")),
+    ]);
 }

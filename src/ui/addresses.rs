@@ -67,8 +67,12 @@ fn render(win: &Window, body: &gtk::Box) {
         }
         let (w, a2) = (win.clone(), a.clone());
         items.push((t("Remove").into(), true, Rc::new(move || {
-            let id = a2.id.clone();
-            widgets::confirm(&w, &f("Remove {address}?", &[("address", &a2.title())]), Some(t("Its calendar and reminders go too.")), t("Remove"), true, move || addresses::remove(&id));
+            let (id, w2) = (a2.id.clone(), w.clone());
+            widgets::confirm(&w, &f("Remove {address}?", &[("address", &a2.title())]), Some(t("Its calendar and reminders go too.")), t("Remove"), true, move || {
+                if !addresses::remove(&id) {
+                    w2.toast(t("This couldn't be saved. Is this phone's storage full?"));
+                }
+            });
         })));
         r.add_suffix(&widgets::menu_button(items));
         let (w, id) = (win.clone(), a.id.clone());

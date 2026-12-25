@@ -80,7 +80,15 @@ thread_local! {
 }
 
 pub fn read_file() -> Addresses {
-    std::fs::read(path()).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default()
+    let (mut a, state) = crate::intact::load_checked::<Addresses>(&path());
+    if state == crate::intact::State::Damaged {
+        // An address of which the rest is gone finds nothing any more.
+        a.list.retain(|x| !x.id.is_empty());
+        if let Ok(j) = serde_json::to_vec_pretty(&a) {
+            crate::data::prefs::write_private(&path(), &j);
+        }
+    }
+    a
 }
 
 pub fn get() -> Addresses {
@@ -175,10 +183,17 @@ pub fn add(mut a: Address) -> String {
     id
 }
 
-pub fn remove(id: &str) {
-    let id = id.to_string();
+/// False: it couldn't be deleted from the disk, so it is still there (it would be back at the next start).
+#[must_use]
+pub fn remove(id: &str) -> bool {
+    let mut left = get();
+    left.list.retain(|x| x.id != id);
+    if !serde_json::to_vec_pretty(&left).is_ok_and(|j| crate::data::prefs::write_private(&path(), &j)) {
+        return false;
+    }
     update(|p| p.list.retain(|x| x.id != id));
-    crate::store::forget(&id);
+    crate::store::forget(id);
+    true
 }
 
 /// Moves an address up (-1) or down (+1).

@@ -7,6 +7,8 @@ use std::path::PathBuf;
 
 use serde::{Deserialize, Serialize};
 
+use crate::intact::{self, State};
+
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
 #[serde(default)]
 pub struct Prefs {
@@ -89,7 +91,14 @@ thread_local! {
 
 /// Reads the settings file (any thread).
 pub fn read_file() -> Prefs {
-    std::fs::read(path()).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default()
+    let (p, state) = intact::load_checked::<Prefs>(&path());
+    if state == State::Damaged {
+        // (A copy of the file as it was is kept, intact.rs.)
+        if let Ok(j) = serde_json::to_vec_pretty(&p) {
+            write_private(&path(), &j);
+        }
+    }
+    p
 }
 
 pub fn load() -> Prefs {
@@ -101,16 +110,9 @@ pub fn load() -> Prefs {
     p
 }
 
-/// Writes a file atomically, readable only by you.
+/// Replaces a file in one step, readable only by you (intact.rs).
 pub fn write_private(path: &std::path::Path, bytes: &[u8]) -> bool {
-    use std::io::Write;
-    use std::os::unix::fs::OpenOptionsExt;
-    if let Some(d) = path.parent() {
-        let _ = std::fs::create_dir_all(d);
-    }
-    let tmp = path.with_extension("tmp");
-    let ok = std::fs::OpenOptions::new().write(true).create(true).truncate(true).mode(0o600).open(&tmp).and_then(|mut f| f.write_all(bytes).and_then(|_| f.sync_all())).is_ok();
-    ok && std::fs::rename(&tmp, path).is_ok()
+    intact::write(path, bytes).is_ok()
 }
 
 pub fn save(p: &Prefs) {
