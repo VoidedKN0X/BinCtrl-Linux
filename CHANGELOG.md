@@ -4,6 +4,10 @@ What changed in each release of BinCtrl for Linux, newest first. Every release o
 
 This file follows the release list in the app's AppStream metadata (`data/com.vknxworks.BinCtrl.metainfo.xml`), which is what GNOME Software shows.
 
+## v1.0.14 (2026-12-25)
+
+no backup is made while your addresses can't be read: it would have been one without addresses, and restoring it later replaces all of them (only checked in the code, not seen on a phone). The keys of the PIN page stay in place while its text changes; at large text, taps could miss. **New:** short vibrations on tabs, switches and PIN keys, and a firmer one for a wrong PIN, in the same places as on Android. They follow the phone's own feedback setting. Not tried: fingerprint, and whether the vibrations are felt.
+
 ## v1.0.13 (2026-12-25)
 
 A damaged file on this phone (settings or addresses) no longer makes BinCtrl start over without a word: what can still be read stays, the damaged file is kept as a copy, and you are told once. Removing an address says so when it couldn't be saved, and then the address stays. What you were typing stays when the app locks. **Security:** when the app lock's own file is damaged or gone, BinCtrl stays locked with your PIN, or waits for the phone's keyring. While the app is locked, open menus and windows are hidden too.
