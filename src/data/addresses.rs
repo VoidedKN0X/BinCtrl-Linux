@@ -91,6 +91,11 @@ pub fn read_file() -> Addresses {
     a
 }
 
+/// The addresses are there, but can't be read: an empty list isn't what was saved.
+pub fn unreadable() -> bool {
+    crate::intact::load_checked::<Addresses>(&path()).1.suspect()
+}
+
 pub fn get() -> Addresses {
     if let Some(p) = CACHE.with(|c| c.borrow().clone()) {
         return p;

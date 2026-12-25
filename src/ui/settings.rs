@@ -256,6 +256,11 @@ fn backup_group(win: &Window) -> Group {
         fd.save(Some(w.widget()), gtk::gio::Cancellable::NONE, move |r| {
             let Ok(file) = r else { return };
             let Some(path) = file.path() else { return };
+            // A file without them would look like a whole one, and restoring it replaces all addresses.
+            if addresses::unreadable() {
+                w2.toast(t("Nothing was saved: your addresses can't be read right now."));
+                return;
+            }
             let text = backup::export(&addresses::get(), &prefs::load(), created.clone());
             w2.toast(if std::fs::write(&path, text).is_ok() { t("Saved") } else { t("Couldn't write the file") });
         });
