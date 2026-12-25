@@ -85,6 +85,12 @@
   </screenshots>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.0.13" date="2026-12-25">
+      <description>
+        <p>A damaged file on this phone (settings or addresses) no longer makes BinCtrl start over without a word: what can still be read stays, the damaged file is kept as a copy, and you are told once. Removing an address says so when it couldn't be saved, and then the address stays. What you were typing stays when the app locks. Security: when the app lock's own file is damaged or gone, BinCtrl stays locked with your PIN, or waits for the phone's keyring. While the app is locked, open menus and windows are hidden too.</p>
+      </description>
+      <url type="details">https://github.com/VoidedKN0X/BinCtrl-Linux/releases/tag/v1.0.13</url>
+    </release>
     <release version="1.0.12" date="2026-12-24">
       <description>
         <p>Security: while BinCtrl is locked, open menus and windows are hidden too. They come back when you unlock it.</p>

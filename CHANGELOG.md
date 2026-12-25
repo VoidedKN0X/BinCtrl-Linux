@@ -4,6 +4,10 @@ What changed in each release of BinCtrl for Linux, newest first. Every release o
 
 This file follows the release list in the app's AppStream metadata (`data/com.vknxworks.BinCtrl.metainfo.xml`), which is what GNOME Software shows.
 
+## v1.0.13 (2026-12-25)
+
+A damaged file on this phone (settings or addresses) no longer makes BinCtrl start over without a word: what can still be read stays, the damaged file is kept as a copy, and you are told once. Removing an address says so when it couldn't be saved, and then the address stays. What you were typing stays when the app locks. **Security:** when the app lock's own file is damaged or gone, BinCtrl stays locked with your PIN, or waits for the phone's keyring. While the app is locked, open menus and windows are hidden too.
+
 ## v1.0.12 (2026-12-25)
 
 Security: while BinCtrl is locked, open menus and windows are hidden too. They come back when you unlock it.
