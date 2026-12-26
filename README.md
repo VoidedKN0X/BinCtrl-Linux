@@ -69,6 +69,9 @@ phone's accent colour.
   72 hours, growing waits after wrong PINs); theme System, Light, Dark or Pure black; "Colour from
   wallpaper" (the phone's accent colour, on by default); Reduce transparency; 24 or 12 hours; backup
   and restore of addresses and settings as JSON (never the PIN); the You page.
+- **Short vibrations** when you switch tabs, flip a switch, pick a day in the calendar or type your
+  PIN; a firmer one after a wrong PIN. They follow the phone's own feedback setting (feedbackd): on
+  silent nothing vibrates. The app has no switch of its own for them.
 - **App menu** (long-press the icon): Calendar, Sorting guide, Recycling parks, Add an address.
 
 ## Install
