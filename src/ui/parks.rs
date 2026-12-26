@@ -47,6 +47,15 @@ fn hm(s: &str) -> i32 {
     time::parse_hm(s).map(|(h, m)| h * 60 + m).unwrap_or(0)
 }
 
+/// The hours of a day at the end of its row, or under the day in large text (side by side they broke the day's name).
+fn hours_in(r: &adw::ActionRow, v: &gtk::Label) {
+    if !widgets::large_text() {
+        return r.add_suffix(v);
+    }
+    let s = r.subtitle().unwrap_or_default();
+    r.set_subtitle(&if s.is_empty() { gtk::glib::markup_escape_text(&v.text()).to_string() } else { format!("{}\n{s}", gtk::glib::markup_escape_text(&v.text())) });
+}
+
 /// "09:30–17:10, 13:00–16:00".
 pub fn hours_text(h: &[(String, String)]) -> String {
     h.iter().map(|(a, b)| format!("{}–{}", time::hm_label(a), time::hm_label(b))).collect::<Vec<_>>().join(", ")
@@ -182,7 +191,6 @@ pub fn open_point(win: &Window, p: &Point) {
             if h.is_empty() {
                 v.add_css_class("muted");
             }
-            r.add_suffix(&v);
             if day == today {
                 r.add_css_class("today-row");
             }
@@ -191,6 +199,7 @@ pub fn open_point(win: &Window, p: &Point) {
                 r.set_subtitle(&gtk::glib::markup_escape_text(&f("{date}: other hours", &[("date", &time::date_label(day))])));
                 v.add_css_class("changed-text");
             }
+            hours_in(&r, &v);
             g.add(&r);
         }
         body.append(&g.root);
@@ -202,7 +211,7 @@ pub fn open_point(win: &Window, p: &Point) {
             for (d, e) in ex {
                 let r = widgets::row(&time::date_long(d), None, Some("dialog-warning-symbolic"));
                 let v = gtk::Label::builder().label(if e.open && !e.hours.is_empty() { hours_text(&e.hours) } else { t("Closed").to_string() }).css_classes(["numeric", "changed-text"]).build();
-                r.add_suffix(&v);
+                hours_in(&r, &v);
                 g.add(&r);
             }
             body.append(&g.root);

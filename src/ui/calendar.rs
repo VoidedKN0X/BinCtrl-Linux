@@ -147,7 +147,7 @@ fn render(win: &Window, body: &gtk::Box, month: &Rc<Cell<Date>>, selected: &Rc<C
     let grid = gtk::Grid::builder().column_homogeneous(true).row_spacing(4).column_spacing(2).margin_start(10).margin_end(10).margin_top(10).margin_bottom(4).build();
     grid.add_controller(swipe);
     for wd in 1..=7 {
-        grid.attach(&gtk::Label::builder().label(time::weekday_short(wd)).ellipsize(gtk::pango::EllipsizeMode::End).css_classes(["weekday-head"]).build(), wd - 1, 0, 1, 1);
+        grid.attach(&gtk::Label::builder().label(time::weekday_short(wd)).ellipsize(gtk::pango::EllipsizeMode::End).css_classes(if crate::ui::widgets::large_text() { vec!["weekday-head", "small"] } else { vec!["weekday-head"] }).build(), wd - 1, 0, 1, 1);
     }
     let first = m.first_of_month();
     let start = first.add(-(first.weekday() as i64 - 1));
@@ -247,9 +247,9 @@ fn render(win: &Window, body: &gtk::Box, month: &Rc<Cell<Date>>, selected: &Rc<C
             let item = gtk::Box::new(gtk::Orientation::Horizontal, 8);
             item.append(&logos::badge(&c.fraction, 24));
             let names = gtk::Box::builder().orientation(gtk::Orientation::Vertical).valign(gtk::Align::Center).build();
-            names.append(&gtk::Label::builder().label(format!("{} ({n})", c.fraction.name.get())).xalign(0.0).wrap(true).wrap_mode(gtk::pango::WrapMode::WordChar).lines(2).ellipsize(gtk::pango::EllipsizeMode::End).css_classes(["legend-label"]).build());
+            names.append(&gtk::Label::builder().label(format!("{} ({n})", c.fraction.name.get())).xalign(0.0).wrap(true).wrap_mode(gtk::pango::WrapMode::WordChar).lines(if crate::ui::widgets::large_text() { 6 } else { 2 }).ellipsize(gtk::pango::EllipsizeMode::End).css_classes(["legend-label"]).build());
             if let Some(a) = &c.apart {
-                names.append(&gtk::Label::builder().label(a).xalign(0.0).wrap(true).wrap_mode(gtk::pango::WrapMode::WordChar).lines(2).ellipsize(gtk::pango::EllipsizeMode::End).css_classes(["tile-sub"]).build());
+                names.append(&gtk::Label::builder().label(a).xalign(0.0).wrap(true).wrap_mode(gtk::pango::WrapMode::WordChar).lines(if crate::ui::widgets::large_text() { 6 } else { 2 }).ellipsize(gtk::pango::EllipsizeMode::End).css_classes(["tile-sub"]).build());
             }
             item.append(&names);
             lg.append(&item);

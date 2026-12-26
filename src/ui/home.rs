@@ -79,7 +79,7 @@ pub fn address_header(win: &Window) -> gtk::Box {
         title_btn.connect_clicked(move |_| pick_address(&w));
     }
     b.append(&title_btn);
-    let sub = gtk::Label::builder().xalign(0.0).css_classes(["updated"]).ellipsize(gtk::pango::EllipsizeMode::End).margin_start(20).margin_end(20).margin_bottom(8).build();
+    let sub = gtk::Label::builder().xalign(0.0).css_classes(["updated"]).wrap(crate::ui::widgets::large_text()).lines(3).ellipsize(gtk::pango::EllipsizeMode::End).margin_start(20).margin_end(20).margin_bottom(8).build();
     b.append(&sub);
     let update = {
         let (title, sub, spinner, refresh, title_btn) = (title.clone(), sub.clone(), spinner.clone(), refresh.clone(), title_btn.clone());
@@ -148,6 +148,10 @@ pub fn pick_address(win: &Window) {
 fn tab_bar(stack: &adw::ViewStack, tabs: &[(&'static str, &'static str, &'static str)]) -> gtk::Box {
     let bar = gtk::Box::new(gtk::Orientation::Horizontal, 2);
     bar.add_css_class("ctrl-tabbar");
+    // Large text: the room goes to the name of the tab.
+    if gtk::Settings::default().is_some_and(|s| s.gtk_xft_dpi() > 98304 * 6 / 5) {
+        bar.add_css_class("large");
+    }
     bar.set_halign(gtk::Align::Center);
     bar.set_valign(gtk::Align::End);
     let mut parts: Vec<(&'static str, gtk::Button, gtk::Image, gtk::Label)> = vec![];

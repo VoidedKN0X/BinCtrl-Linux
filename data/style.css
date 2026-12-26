@@ -41,6 +41,10 @@ progressbar > trough > progress { background: var(--accent-bg-color); }
 .ctrl-tab { min-width: 48px; min-height: 48px; padding: 0; margin: 6px 0; border-radius: 16px; background: transparent; color: var(--ctrl-muted); box-shadow: none; transition: background 200ms, color 200ms; }
 .ctrl-tab.selected { background: var(--ctrl-tab-fill); color: var(--ctrl-tab-ink); padding: 0 16px; }
 .ctrl-tab-label { font-weight: 600; font-size: 10.5pt; }
+/* Large text: the room goes to the name of the tab. */
+.ctrl-tabbar.large { margin: 0 8px 12px 8px; }
+.ctrl-tabbar.large .ctrl-tab { min-width: 40px; padding: 0; }
+.ctrl-tabbar.large .ctrl-tab.selected { padding: 0 12px; }
 
 /* The tab header (TabTitle): "BinCtrl" (titleSmall, muted), then the tab's name (24, semibold). */
 .ctrl-wordmark { font-weight: 600; font-size: 11.25pt; color: var(--ctrl-muted); }
@@ -135,6 +139,7 @@ list.flat-list { background: none; border-radius: 0; }
 .open-tile { color: var(--ctrl-ok); }
 .month-title { font-size: 1.35em; font-weight: 700; }
 .weekday-head { font-size: 0.78em; font-weight: 600; color: var(--ctrl-muted); margin-bottom: 2px; }
+.weekday-head.small { font-size: 0.62em; }
 button.day-cell { min-height: 46px; min-width: 0; padding: 4px 0; border-radius: 14px; background: none; box-shadow: none; border: none; }
 button.day-cell:hover { background-color: var(--ctrl-raised); }
 button.day-cell.outside { opacity: 0.35; }

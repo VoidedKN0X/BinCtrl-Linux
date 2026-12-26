@@ -115,7 +115,7 @@ pub fn collection_row(win: &Window, d: &AddressData, c: &Collection) -> gtk::Wid
         names.append(&gtk::Label::builder().label(e.title.get()).xalign(0.0).wrap(true).css_classes(["fraction-name"]).build());
         let intro = e.introduction.get();
         if !intro.is_empty() {
-            names.append(&gtk::Label::builder().label(intro).xalign(0.0).wrap(true).lines(2).ellipsize(gtk::pango::EllipsizeMode::End).css_classes(["tile-sub"]).build());
+            names.append(&gtk::Label::builder().label(intro).xalign(0.0).wrap(true).lines(if crate::ui::widgets::large_text() { 6 } else { 2 }).ellipsize(gtk::pango::EllipsizeMode::End).css_classes(["tile-sub"]).build());
         }
         row.append(&names);
         let (w, e) = (win.clone(), e.clone());

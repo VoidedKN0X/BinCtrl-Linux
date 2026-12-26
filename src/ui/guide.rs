@@ -207,7 +207,7 @@ fn render(win: &Window, body: &gtk::Box, query: &str) {
         names.set_valign(gtk::Align::Center);
         names.append(&gtk::Label::builder().label(gf.fraction.name.get()).xalign(0.0).wrap(true).css_classes(["fraction-name"]).build());
         if let Some(a) = &apart {
-            names.append(&gtk::Label::builder().label(a).xalign(0.0).wrap(true).wrap_mode(gtk::pango::WrapMode::WordChar).lines(2).ellipsize(gtk::pango::EllipsizeMode::End).css_classes(["tile-sub"]).build());
+            names.append(&gtk::Label::builder().label(a).xalign(0.0).wrap(true).wrap_mode(gtk::pango::WrapMode::WordChar).lines(if crate::ui::widgets::large_text() { 6 } else { 2 }).ellipsize(gtk::pango::EllipsizeMode::End).css_classes(["tile-sub"]).build());
         }
         let n = count_leaves(gf);
         if n > 1 {
@@ -267,7 +267,7 @@ fn search_results(win: &Window, body: &gtk::Box, d: &Rc<AddressData>, q: &str) {
             names.append(&gtk::Label::builder().label(line).xalign(0.0).wrap(true).css_classes(["fraction-name"]).build());
             let hint = snippet(&if warn { plain(&leaf.excludes.get()) } else { plain(&leaf.includes.get()) }, q);
             if !hint.is_empty() {
-                let l = gtk::Label::builder().label(if warn { f("Not here: {text}", &[("text", &hint)]) } else { hint }).xalign(0.0).wrap(true).lines(3).ellipsize(gtk::pango::EllipsizeMode::End).css_classes(["tile-sub"]).build();
+                let l = gtk::Label::builder().label(if warn { f("Not here: {text}", &[("text", &hint)]) } else { hint }).xalign(0.0).wrap(true).lines(if crate::ui::widgets::large_text() { 9 } else { 3 }).ellipsize(gtk::pango::EllipsizeMode::End).css_classes(["tile-sub"]).build();
                 if warn {
                     l.add_css_class("changed-text");
                 }
