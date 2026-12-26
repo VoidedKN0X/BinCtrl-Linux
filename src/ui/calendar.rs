@@ -88,7 +88,7 @@ fn render(win: &Window, body: &gtk::Box, month: &Rc<Cell<Date>>, selected: &Rc<C
     nav.set_margin_top(4);
     // At large text "Today" goes under the month's name instead of pushing the arrows off the screen.
     let head = adw::WrapBox::builder().child_spacing(8).line_spacing(4).justify(adw::JustifyMode::Spread).justify_last_line(true).hexpand(true).valign(gtk::Align::Center).build();
-    head.append(&gtk::Label::builder().label(time::month_title(m)).xalign(0.0).css_classes(["month-title"]).build());
+    head.append(&gtk::Label::builder().label(time::month_title(m)).xalign(0.0).wrap(true).css_classes(["month-title"]).build());
     nav.append(&head);
     if m != today.first_of_month() {
         let (mo, s, r) = (month.clone(), selected.clone(), refill.clone());
@@ -147,7 +147,7 @@ fn render(win: &Window, body: &gtk::Box, month: &Rc<Cell<Date>>, selected: &Rc<C
     let grid = gtk::Grid::builder().column_homogeneous(true).row_spacing(4).column_spacing(2).margin_start(10).margin_end(10).margin_top(10).margin_bottom(4).build();
     grid.add_controller(swipe);
     for wd in 1..=7 {
-        grid.attach(&gtk::Label::builder().label(time::weekday_short(wd)).css_classes(["weekday-head"]).build(), wd - 1, 0, 1, 1);
+        grid.attach(&gtk::Label::builder().label(time::weekday_short(wd)).ellipsize(gtk::pango::EllipsizeMode::End).css_classes(["weekday-head"]).build(), wd - 1, 0, 1, 1);
     }
     let first = m.first_of_month();
     let start = first.add(-(first.weekday() as i64 - 1));
@@ -292,7 +292,7 @@ pub fn export_ics(win: &Window, a: &crate::data::addresses::Address) {
     fd.save(Some(win.widget()), gtk::gio::Cancellable::NONE, move |r| {
         let Ok(file) = r else { return };
         let Some(path) = file.path() else { return };
-        w.toast(if std::fs::write(&path, &text).is_ok() { t("Saved") } else { t("Couldn't write the file") });
+        w.toast(if crate::data::save_as::write(&path, text.as_bytes()).is_ok() { t("Saved") } else { t("Couldn't write the file") });
     });
 }
 

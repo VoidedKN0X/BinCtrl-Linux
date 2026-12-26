@@ -6,7 +6,6 @@ use adw::prelude::*;
 
 use crate::data::{addresses, backup, lock, prefs};
 use crate::i18n::{f, t};
-use crate::rt;
 use crate::ui::lock::Request;
 use crate::ui::widgets::{self, Group};
 use crate::ui::window::Window;
@@ -191,33 +190,28 @@ fn fill(win: &Window, body: &gtk::Box) {
         let fp = adw::SwitchRow::builder().title(t("Unlock with fingerprint")).subtitle(t("Only strong biometrics such as your fingerprint, checked by fprintd. The PIN is still needed after a restart and every 72 hours.")).active(lock::biometric_enabled()).build();
         fp.add_prefix(&widgets::row_tile("auth-fingerprint-symbolic"));
         let w = win.clone();
-        let fp2 = fp.clone();
         fp.connect_active_notify(move |r| {
-            widgets::haptic(if r.is_active() { crate::haptic::ON } else { crate::haptic::OFF });
             if r.is_active() == lock::biometric_enabled() {
                 return;
             }
+            widgets::haptic(if r.is_active() { crate::haptic::ON } else { crate::haptic::OFF });
             if !r.is_active() {
                 lock::disable_biometric();
                 return;
             }
-            let (w, fp2) = (w.clone(), fp2.clone());
-            rt::spawn_local(async move {
-                let fingers = crate::ui::lock::fingers().await;
-                if fingers.as_deref().is_none_or(str::is_empty) {
-                    w.toast(t("Set up a fingerprint on this phone first"));
-                    fp2.set_active(false);
-                    return;
+            let w2 = w.clone();
+            crate::ui::lock::turn_on_finger(&w, move |ok| {
+                if ok {
+                    w2.toast(t("Saved"));
                 }
-                w.toast(t("Confirm your fingerprint"));
-                if crate::ui::lock::verify_fingerprint().await && lock::enable_biometric(&fingers.unwrap_or_default()) {
-                    w.toast(t("Saved"));
-                } else {
-                    w.toast(t("Couldn't set up fingerprint unlock"));
-                    fp2.set_active(false);
+                // (Settings was built again when the PIN page closed: this once more, with the switch as it is.)
+                if let Some(p) = w2.nav().visible_page() {
+                    p.emit_by_name::<()>("showing", &[]);
                 }
             });
         });
+        // Left without the PIN: the switch shows the real state again.
+        fp.connect_map(|r| r.set_active(lock::biometric_enabled()));
         g.add(&fp);
         let opts = vec![
             ("IMMEDIATELY".to_string(), t("As soon as you leave the app").to_string()),
@@ -262,7 +256,7 @@ fn backup_group(win: &Window) -> Group {
                 return;
             }
             let text = backup::export(&addresses::get(), &prefs::load(), created.clone());
-            w2.toast(if std::fs::write(&path, text).is_ok() { t("Saved") } else { t("Couldn't write the file") });
+            w2.toast(if crate::data::save_as::write(&path, text.as_bytes()).is_ok() { t("Saved") } else { t("Couldn't write the file") });
         });
     }));
     let w = win.clone();

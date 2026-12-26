@@ -152,3 +152,5 @@ row.today-row { background-color: var(--ctrl-raised); }
 .changes-group .group-body { box-shadow: inset 3px 0 0 0 var(--ctrl-warning); }
 /* Messages above the floating tab bar. */
 toastoverlay.above-bar > toast { margin-bottom: 76px; }
+/* A message of many lines keeps its words inside: as round as on one line, not a circle at its ends. */
+toastoverlay > toast { border-radius: 26px; }

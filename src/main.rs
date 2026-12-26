@@ -49,6 +49,7 @@ mod places;
 mod ntfyctrl;
 mod remind;
 mod rt;
+mod saved;
 mod store;
 mod theme;
 mod time;

@@ -52,6 +52,15 @@ pub fn hours_text(h: &[(String, String)]) -> String {
     h.iter().map(|(a, b)| format!("{}–{}", time::hm_label(a), time::hm_label(b))).collect::<Vec<_>>().join(", ")
 }
 
+/// A day's name in the middle of a line. In English and German the days of the week keep their capital ("tomorrow", "Tuesday").
+fn in_a_line(day: String, ahead: i64) -> String {
+    in_a_line_of(crate::i18n::language(), day, ahead)
+}
+
+fn in_a_line_of(language: &str, day: String, ahead: i64) -> String {
+    if ahead > 1 && matches!(language, "de" | "en") { day } else { day.to_lowercase() }
+}
+
 /// Open now (until when), or when it opens next. (text, open now)
 pub fn status(p: &Point) -> (String, bool) {
     if !p.has_hours() {
@@ -68,7 +77,7 @@ pub fn status(p: &Point) -> (String, bool) {
         let day = today.add(i);
         for (from, _) in p.hours_on(day) {
             if i > 0 || hm(&from) > now {
-                let when = if i == 0 { time::hm_label(&from) } else { format!("{} {}", time::relative_day(day, today).to_lowercase(), time::hm_label(&from)) };
+                let when = if i == 0 { time::hm_label(&from) } else { format!("{} {}", in_a_line(time::relative_day(day, today), i), time::hm_label(&from)) };
                 return (f("Closed · opens {when}", &[("when", &when)]), false);
             }
         }
@@ -95,10 +104,10 @@ fn render(win: &Window, body: &gtk::Box) {
         let names = gtk::Box::new(gtk::Orientation::Vertical, 2);
         names.set_hexpand(true);
         names.set_valign(gtk::Align::Center);
-        names.append(&gtk::Label::builder().label(p.name.get()).xalign(0.0).wrap(true).css_classes(["fraction-name"]).build());
-        names.append(&gtk::Label::builder().label(p.address()).xalign(0.0).wrap(true).css_classes(["tile-sub"]).build());
+        names.append(&gtk::Label::builder().label(p.name.get()).xalign(0.0).wrap(true).wrap_mode(gtk::pango::WrapMode::WordChar).css_classes(["fraction-name"]).build());
+        names.append(&gtk::Label::builder().label(p.address()).xalign(0.0).wrap(true).wrap_mode(gtk::pango::WrapMode::WordChar).css_classes(["tile-sub"]).build());
         if !st.is_empty() {
-            names.append(&gtk::Label::builder().label(&st).xalign(0.0).wrap(true).css_classes(if open { ["tile-sub", "ok-text"] } else { ["tile-sub", "muted"] }).build());
+            names.append(&gtk::Label::builder().label(&st).xalign(0.0).wrap(true).wrap_mode(gtk::pango::WrapMode::WordChar).css_classes(if open { ["tile-sub", "ok-text"] } else { ["tile-sub", "muted"] }).build());
         }
         row.append(&names);
         row.append(&gtk::Image::from_icon_name("go-next-symbolic"));
@@ -145,13 +154,13 @@ pub fn open_point(win: &Window, p: &Point) {
     head.set_margin_start(20);
     head.set_margin_end(20);
     head.set_margin_top(10);
-    head.append(&gtk::Label::builder().label(p.name.get()).xalign(0.0).wrap(true).css_classes(["title-2"]).build());
+    head.append(&gtk::Label::builder().label(p.name.get()).xalign(0.0).wrap(true).wrap_mode(gtk::pango::WrapMode::WordChar).css_classes(["title-2"]).build());
     let kind = p.kind_name.get();
     let addr = p.address();
-    head.append(&gtk::Label::builder().label(if kind.is_empty() { addr } else { format!("{kind} · {addr}") }).xalign(0.0).wrap(true).css_classes(["dim-label"]).build());
+    head.append(&gtk::Label::builder().label(if kind.is_empty() { addr } else { format!("{kind} · {addr}") }).xalign(0.0).wrap(true).wrap_mode(gtk::pango::WrapMode::WordChar).css_classes(["dim-label"]).build());
     let (st, open) = status(p);
     if !st.is_empty() {
-        head.append(&gtk::Label::builder().label(&st).xalign(0.0).wrap(true).css_classes(if open { ["ok-text"] } else { ["muted"] }).build());
+        head.append(&gtk::Label::builder().label(&st).xalign(0.0).wrap(true).wrap_mode(gtk::pango::WrapMode::WordChar).css_classes(if open { ["ok-text"] } else { ["muted"] }).build());
     }
     body.append(&head);
     let (w, p2) = (win.clone(), p.clone());
@@ -296,4 +305,15 @@ pub fn open_points(win: &Window) {
     load(api::POINT_TYPES[0].1);
     let (page, _) = widgets::page(t("Collection points"), &widgets::scroll(&body));
     win.push(&page);
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn days_in_the_middle_of_a_line() {
+        for (language, tomorrow, day, line) in [("en", "Tomorrow", "Tuesday", "Tuesday"), ("de", "Morgen", "Dienstag", "Dienstag"), ("nl", "Morgen", "Dinsdag", "dinsdag"), ("fr", "Demain", "Mardi", "mardi")] {
+            assert_eq!(super::in_a_line_of(language, tomorrow.into(), 1), tomorrow.to_lowercase());
+            assert_eq!(super::in_a_line_of(language, day.into(), 3), line);
+        }
+    }
 }
