@@ -4,6 +4,20 @@ What changed in each release of BinCtrl for Linux, newest first. Every release o
 
 This file follows the release list in the app's AppStream metadata (`data/com.vknxworks.BinCtrl.metainfo.xml`), which is what GNOME Software shows.
 
+## v1.0.15 (2026-12-27)
+
+- A setting that can't be saved, for example because the storage is full, is said instead of being lost without a word.
+- Pages no longer run off the screen with very large text in German and French, and longer descriptions aren't cut off after a few lines.
+- The opening hours of the parks write the days of the week with a capital in English and German: "opens Tuesday 10:00".
+- The dots of a long PIN stay on the screen.
+- A screen reader reads the delete key of the PIN pad by its name.
+- The corners of a long message no longer cut into its words.
+- Calendar and settings files you save are written whole: when that fails, the file from before stays. (Found by reading the code.)
+
+Security: stricter checks when you change the PIN, turn on the fingerprint or turn off the app lock. The PIN page opened from Settings has a back button.
+
+Tried on a Fairphone 6 with a stand-in server and a stand-in fingerprint reader, with the update from 1.0.14; the PIN, the addresses and the settings stay. French, and the names for a screen reader, on a PC with the phone's system. Not tried with a real finger.
+
 ## v1.0.14 (2026-12-25)
 
 no backup is made while your addresses can't be read: it would have been one without addresses, and restoring it later replaces all of them (only checked in the code, not seen on a phone). The keys of the PIN page stay in place while its text changes; at large text, taps could miss. **New:** short vibrations on tabs, switches and PIN keys, and a firmer one for a wrong PIN, in the same places as on Android. They follow the phone's own feedback setting. Not tried: fingerprint, and whether the vibrations are felt.

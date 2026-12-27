@@ -85,6 +85,9 @@
   </screenshots>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.0.15" date="2026-12-27">
+      <url type="details">https://github.com/VoidedKN0X/BinCtrl-Linux/releases/tag/v1.0.15</url>
+    </release>
     <release version="1.0.14" date="2026-12-25">
       <description>
         <p>No backup is made while your addresses can't be read: it would have been one without addresses, and restoring it later replaces all of them (only checked in the code, not seen on a phone). The keys of the PIN page stay in place while its text changes; at large text, taps could miss. New: short vibrations on tabs, switches and PIN keys, and a firmer one for a wrong PIN, in the same places as on Android. They follow the phone's own feedback setting. Not tried: fingerprint, and whether the vibrations are felt.</p>
