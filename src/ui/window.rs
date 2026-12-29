@@ -41,6 +41,7 @@ impl Window {
             .build();
         crate::ui::cover::install(&win, &toasts);
         crate::ui::calm::dialogs(&win);
+        crate::ui::inview::pages(&win);
         win.connect_close_request(|_| {
             crate::ui::lock::on_background();
             gtk::glib::Propagation::Proceed
