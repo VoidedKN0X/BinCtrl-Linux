@@ -3,8 +3,8 @@
 [![Tests](https://github.com/VoidedKN0X/BinCtrl-Linux/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/VoidedKN0X/BinCtrl-Linux/actions/workflows/ci.yml) [![Latest release](https://img.shields.io/github/v/release/VoidedKN0X/BinCtrl-Linux?label=release)](https://github.com/VoidedKN0X/BinCtrl-Linux/releases/latest) [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
 BinCtrl is the waste collection calendar for Belgium on Linux phones (postmarketOS, Mobian and
-others with Phosh), part of the VKNXWorks "Ctrl" series. It's native Rust with GTK4 and libadwaita,
-has no Android version of its own and replaces Fost Plus' Recycle! app: it reads the same public
+others with Phosh), part of the VKNXWorks "Ctrl" series. It's native Rust with GTK4 and libadwaita and
+replaces Fost Plus' Recycle! app: it reads the same public
 Recycle! data the recycleapp.be web app uses, for every municipality whose waste company publishes
 its calendar through Recycle!.
 
