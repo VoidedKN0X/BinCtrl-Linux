@@ -136,7 +136,10 @@ pub fn fold(s: &str) -> String {
 
 pub fn tab(win: &Window) -> gtk::Widget {
     let outer = gtk::Box::new(gtk::Orientation::Vertical, 0);
-    outer.append(&crate::ui::home::address_header(win));
+    let head = crate::ui::home::address_header(win);
+    // (Otherwise nothing of what is found is left below the field.)
+    crate::ui::room::only_with(win.widget(), &head);
+    outer.append(&head);
     let entry = gtk::SearchEntry::builder().placeholder_text(t("What do you want to throw away?")).margin_start(20).margin_end(20).margin_top(2).margin_bottom(6).build();
     entry.update_property(&[gtk::accessible::Property::Label(t("What do you want to throw away?"))]);
     outer.append(&entry);
