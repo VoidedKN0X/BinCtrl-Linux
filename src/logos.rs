@@ -85,6 +85,8 @@ pub fn with(path: &str, f: impl Fn(&gdk::Texture) + 'static) {
 /// A fraction's badge: its logo (the white one) on a circle in its colour; the first letter until
 /// the logo is there.
 pub fn badge(f: &Fraction, size: i32) -> gtk::Widget {
+    // (Large text: as high as its letter, else the circle becomes an oval.)
+    let size = if crate::ui::widgets::large_text() { size.max(36) } else { size };
     let o = gtk::Overlay::new();
     o.set_size_request(size, size);
     o.set_halign(gtk::Align::Center);

@@ -243,7 +243,7 @@ fn render(win: &Window, body: &gtk::Box, month: &Rc<Cell<Date>>, selected: &Rc<C
         }
     }
     if !seen.is_empty() {
-        let lg = gtk::FlowBox::builder().selection_mode(gtk::SelectionMode::None).min_children_per_line(2).max_children_per_line(3).column_spacing(8).row_spacing(8).build();
+        let lg = gtk::FlowBox::builder().selection_mode(gtk::SelectionMode::None).min_children_per_line(if crate::ui::widgets::large_text() { 1 } else { 2 }).max_children_per_line(3).column_spacing(8).row_spacing(8).build();
         let list: Vec<_> = seen.iter().filter_map(|id| d.fraction_named(id)).collect();
         for c in crate::doubles::choices(&list, |_| String::new()) {
             let n = d.collections.iter().filter(|x| c.ids.contains(&x.fraction) && !x.is_cancelled() && x.day().is_some_and(|x| x.first_of_month() == m)).count();

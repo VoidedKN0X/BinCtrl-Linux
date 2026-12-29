@@ -14,6 +14,7 @@ pub mod cover;
 pub mod calm;
 pub mod inview;
 pub mod room;
+mod title_slot;
 pub mod lock;
 pub mod unreadable;
 pub mod parks;
