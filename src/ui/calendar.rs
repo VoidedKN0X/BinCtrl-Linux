@@ -126,10 +126,12 @@ fn render(win: &Window, body: &gtk::Box, month: &Rc<Cell<Date>>, selected: &Rc<C
     body.append(&nav);
 
     // Swipe left and right for the next and previous month.
+    // (Before the days: each is a button, and takes the finger for itself when it's let go.)
     let swipe = gtk::GestureSwipe::new();
+    swipe.set_propagation_phase(gtk::PropagationPhase::Capture);
     {
         let (mo, s, r) = (month.clone(), selected.clone(), refill.clone());
-        swipe.connect_swipe(move |_, vx, vy| {
+        swipe.connect_swipe(move |g, vx, vy| {
             if vx.abs() < 600.0 || vx.abs() < vy.abs() * 1.5 {
                 return;
             }
@@ -137,6 +139,7 @@ fn render(win: &Window, body: &gtk::Box, month: &Rc<Cell<Date>>, selected: &Rc<C
             if n < lo || n > hi {
                 return;
             }
+            g.set_state(gtk::EventSequenceState::Claimed);
             mo.set(n);
             s.set(n);
             r();
