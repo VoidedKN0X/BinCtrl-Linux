@@ -118,7 +118,14 @@ the release notes, and check where it was built with the [GitHub CLI](https://cl
 
 ## Privacy
 
-BinCtrl has no server of its own and no analytics. It only talks to the servers and services you set up or that the app is for, and sends your data, sign-ins and keys nowhere else.
+BinCtrl has no server of its own and no analytics. It only talks to:
+
+- **Recycle!** (api.fostplus.be and assets.recycleapp.be, by Fost Plus): the postcodes, streets and
+  house numbers of your addresses, to get their calendars, the sorting guide, parks and collection
+  points, and the logos and pictures
+
+Your names for your addresses and your reminders stay on the phone. The links on the You page and the
+links you tap open in your browser.
 
 ## Security
 
