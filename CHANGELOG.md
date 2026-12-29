@@ -4,6 +4,14 @@ What changed in each release of BinCtrl for Linux, newest first. Every release o
 
 This file follows the release list in the app's AppStream metadata (`data/com.vknxworks.BinCtrl.metainfo.xml`), which is what GNOME Software shows.
 
+## v1.0.19 (2026-12-29)
+
+swiping the calendar to the left or right shows the next or previous month. Before, nothing happened and only the arrows worked. Tapping a day still picks it, and the page still scrolls when you pull it up.
+
+**Fixed:** a short message at the bottom of the screen, like "Saved", stays on one line. Before, it could be broken in two on the phone.
+
+Checked on a PC with the phone's system: the calendar with a stand-in for a finger and with a mouse, in two text sizes, up to the first and the last month. On a Fairphone 6: updated over 1.0.18 with an app PIN, swiping the calendar with a stand-in for a mouse, and the message "Saved". Not tried: a real finger on the screen, and turning the phone itself.
+
 ## v1.0.18 (2026-12-29)
 
 Typing with the phone on its side: when the keyboard leaves only a low strip of the window, the page scrolls to the field you type in and keeps the cursor in sight. The tab bar steps aside meanwhile, and on the Sort tab the address does too. With large text, wide buttons show all their words.

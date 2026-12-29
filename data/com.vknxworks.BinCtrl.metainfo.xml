@@ -85,6 +85,13 @@
   </screenshots>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.0.19" date="2026-12-29">
+      <description>
+        <p>Swiping the calendar to the left or right shows the next or previous month. Before, nothing happened and only the arrows worked. Tapping a day still picks it, and the page still scrolls when you pull it up.</p>
+        <p>A short message at the bottom of the screen, like "Saved", stays on one line. Before, it could be broken in two on the phone.</p>
+      </description>
+      <url type="details">https://github.com/VoidedKN0X/BinCtrl-Linux/releases/tag/v1.0.19</url>
+    </release>
     <release version="1.0.18" date="2026-12-29">
       <url type="details">https://github.com/VoidedKN0X/BinCtrl-Linux/releases/tag/v1.0.18</url>
     </release>
