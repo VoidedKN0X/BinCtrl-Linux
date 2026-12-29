@@ -4,6 +4,12 @@ What changed in each release of BinCtrl for Linux, newest first. Every release o
 
 This file follows the release list in the app's AppStream metadata (`data/com.vknxworks.BinCtrl.metainfo.xml`), which is what GNOME Software shows.
 
+## v1.0.18 (2026-12-29)
+
+Typing with the phone on its side: when the keyboard leaves only a low strip of the window, the page scrolls to the field you type in and keeps the cursor in sight. The tab bar steps aside meanwhile, and on the Sort tab the address does too. With large text, wide buttons show all their words.
+
+Found by testing on a PC with the phone's system, and checked there: typing in windows as low as the keyboard leaves, at normal and twice the text size, all pages upright and sideways, and 100 starts in a row. Checked on a Fairphone 6 with a made-up address on a stand-in server: the update from 1.0.17 with an app PIN and a stand-in for the fingerprint reader, and a wrong PIN. Not tried: a real finger, and turning the phone itself.
+
 ## v1.0.17 (2026-12-28)
 
 The PIN of the app lock is kept more carefully. When the phone's storage is full or its keyring doesn't take a new PIN, BinCtrl says so and your old PIN keeps working. Your PIN also stays when the phone's keyring service, gnome-keyring, is replaced by its successor oo7. With large text, the tile on the You page stays a square. A rare case in which the app wouldn't have opened is gone; it was found by reading the code and never seen in BinCtrl.
