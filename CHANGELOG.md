@@ -4,6 +4,10 @@ What changed in each release of BinCtrl for Linux, newest first. Every release o
 
 This file follows the release list in the app's AppStream metadata (`data/com.vknxworks.BinCtrl.metainfo.xml`), which is what GNOME Software shows.
 
+## v1.0.21 (2026-12-30)
+
+A damaged logo could make the app stop responding. It now shows the first letter instead (seen on a PC with the phone's system, not on a phone). On its side, the page for your PIN starts at the top and goes back there after a wrong PIN, so you see "Wrong PIN".
+
 ## v1.0.20 (2026-12-30)
 
 The scroll bar no longer lies over the kinds of collection points. At twice the text size the round letters in the calendar stay round and the kinds of waste keep their whole names. A long title at the top of a page takes a second line and stays off the buttons beside it. With a real keyboard, Enter on the lock page gives your PIN instead of typing a digit once more. "Forgot PIN?" says what it waits for, and erases nothing when BinCtrl was opened or locked again in the meantime.
