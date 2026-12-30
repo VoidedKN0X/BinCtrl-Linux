@@ -141,6 +141,7 @@ pub fn tab(win: &Window) -> gtk::Widget {
     crate::ui::room::only_with(win.widget(), &head);
     outer.append(&head);
     let entry = gtk::SearchEntry::builder().placeholder_text(t("What do you want to throw away?")).margin_start(20).margin_end(20).margin_top(2).margin_bottom(6).build();
+    crate::ui::hint::fits(&entry);
     entry.update_property(&[gtk::accessible::Property::Label(t("What do you want to throw away?"))]);
     outer.append(&entry);
     ENTRY.with(|e| e.replace(Some(entry.clone())));

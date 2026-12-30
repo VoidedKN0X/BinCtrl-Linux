@@ -23,6 +23,7 @@ pub mod settings;
 #[cfg(feature = "testhooks")]
 pub mod soak;
 pub mod upcoming;
+pub mod hint;
 pub mod widgets;
 pub mod window;
 pub mod you;

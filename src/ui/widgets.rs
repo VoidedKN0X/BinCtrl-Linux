@@ -271,6 +271,7 @@ pub fn confirm(win: &Window, title: &str, body: Option<&str>, confirm_label: &st
 pub fn prompt(win: &Window, title: &str, body: Option<&str>, initial: &str, placeholder: &str, confirm_label: &str, purpose: gtk::InputPurpose, on: impl Fn(String) + 'static) {
     let d = adw::AlertDialog::new(Some(title), body);
     let e = gtk::Entry::builder().text(initial).placeholder_text(placeholder).input_purpose(purpose).activates_default(true).build();
+    crate::ui::hint::fits(&e);
     e.update_property(&[gtk::accessible::Property::Label(placeholder)]);
     d.set_extra_child(Some(&e));
     d.add_responses(&[("cancel", t("Cancel")), ("ok", confirm_label)]);
@@ -503,6 +504,7 @@ pub fn menu_popover(items: Vec<(String, bool, Rc<dyn Fn()>)>) -> gtk::Popover {
     for (label, destructive, on) in items {
         let btn = gtk::Button::builder().css_classes(["flat"]).build();
         let l = gtk::Label::builder().label(&label).xalign(0.0).build();
+        menu_text(&l);
         if destructive {
             l.add_css_class("error-text");
         }
@@ -544,4 +546,27 @@ pub fn release_when_closed<F: ?Sized + 'static>(owner: &gtk::Widget, f: std::rc:
         });
     });
     slot
+}
+
+/// The text of a menu's entry at large text: on two lines rather than wider than the window (such a menu loses its beginning or
+/// doesn't open at all), and a word that is too long alone in smaller letters.
+pub fn menu_text(l: &gtk::Label) {
+    use gtk::prelude::*;
+    let large = gtk::Settings::default().map_or(98304, |s| s.gtk_xft_dpi()).max(98304) as f64 / 98304.0;
+    if large < 1.1 {
+        return;
+    }
+    let room = (28.0 / large) as i32;
+    l.set_wrap(true);
+    l.set_wrap_mode(gtk::pango::WrapMode::Word);
+    l.set_natural_wrap_mode(gtk::NaturalWrapMode::None);
+    l.set_max_width_chars(room);
+    let longest = l.text().split_whitespace().map(|w| w.chars().count() as i32).max().unwrap_or(0);
+    if longest > room {
+        // (An address or a name without spaces still breaks.)
+        l.set_wrap_mode(gtk::pango::WrapMode::WordChar);
+        let small = gtk::pango::AttrList::new();
+        small.insert(gtk::pango::AttrFloat::new_scale(f64::max(room as f64 / longest as f64, 0.55)));
+        l.set_attributes(Some(&small));
+    }
 }
