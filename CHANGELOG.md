@@ -4,6 +4,10 @@ What changed in each release of BinCtrl for Linux, newest first. Every release o
 
 This file follows the release list in the app's AppStream metadata (`data/com.vknxworks.BinCtrl.metainfo.xml`), which is what GNOME Software shows.
 
+## v1.0.20 (2026-12-30)
+
+The scroll bar no longer lies over the kinds of collection points. At twice the text size the round letters in the calendar stay round and the kinds of waste keep their whole names. A long title at the top of a page takes a second line and stays off the buttons beside it. With a real keyboard, Enter on the lock page gives your PIN instead of typing a digit once more. "Forgot PIN?" says what it waits for, and erases nothing when BinCtrl was opened or locked again in the meantime.
+
 ## v1.0.19 (2026-12-29)
 
 swiping the calendar to the left or right shows the next or previous month. Before, nothing happened and only the arrows worked. Tapping a day still picks it, and the page still scrolls when you pull it up.
