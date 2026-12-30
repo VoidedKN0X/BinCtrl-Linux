@@ -43,6 +43,8 @@ mod i18n;
 #[allow(dead_code)]
 mod intact;
 mod ics;
+mod picsize;
+mod plain_svg;
 mod logos;
 mod model;
 mod places;

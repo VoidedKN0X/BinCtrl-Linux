@@ -32,6 +32,22 @@ pub fn forget_all() {
     FAILED.with(|f| f.borrow_mut().clear());
 }
 
+/// The picture in these bytes, kept for the next time. A small drawing (SVG) is kept as it looks, so no drawing is ever read
+/// while a page is made. (Off the main thread.)
+fn open(path: &str, bytes: &[u8]) -> Option<gdk::Texture> {
+    let drawing = !crate::picsize::sent_opens(bytes);
+    if drawing && !crate::plain_svg::plain(bytes) {
+        return None;
+    }
+    let t = gdk::Texture::from_bytes(&glib::Bytes::from(bytes)).ok()?;
+    if drawing {
+        crate::data::prefs::write_private(&file(path), &t.save_to_png_bytes());
+    } else {
+        crate::data::prefs::write_private(&file(path), bytes);
+    }
+    Some(t)
+}
+
 /// Calls `f` with the picture at `path` (at once when it's known, else once it's loaded).
 pub fn with(path: &str, f: impl Fn(&gdk::Texture) + 'static) {
     if path.is_empty() {
@@ -41,7 +57,7 @@ pub fn with(path: &str, f: impl Fn(&gdk::Texture) + 'static) {
         f(&t);
         return;
     }
-    if let Ok(t) = gdk::Texture::from_filename(file(path)) {
+    if let Some(t) = Some(file(path)).filter(|p| crate::picsize::file_opens(p, crate::picsize::SENT)).and_then(|p| gdk::Texture::from_filename(p).ok()) {
         TEXTURES.with(|m| m.borrow_mut().insert(path.to_string(), t.clone()));
         f(&t);
         return;
@@ -61,12 +77,11 @@ pub fn with(path: &str, f: impl Fn(&gdk::Texture) + 'static) {
     let path = path.to_string();
     rt::spawn_local(async move {
         let p2 = path.clone();
-        let r = rt::run(async move { crate::api::asset(p2).await }).await;
-        let tex = r.ok().and_then(|bytes| {
-            let t = gdk::Texture::from_bytes(&glib::Bytes::from(&bytes)).ok()?;
-            crate::data::prefs::write_private(&file(&path), &bytes);
-            Some(t)
-        });
+        let tex = rt::run(async move {
+            let bytes = crate::api::asset(p2.clone()).await.ok()?;
+            tokio::task::spawn_blocking(move || open(&p2, &bytes)).await.ok().flatten()
+        })
+        .await;
         let waiting = WAITING.with(|w| w.borrow_mut().remove(&path)).unwrap_or_default();
         match tex {
             Some(t) => {
