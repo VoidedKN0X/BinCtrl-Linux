@@ -57,7 +57,7 @@ pub fn column() -> gtk::Box {
 
 /// A section label (CtrlLabel): small, in the muted colour.
 pub fn label(text: &str) -> gtk::Label {
-    gtk::Label::builder().label(text).xalign(0.0).css_classes(["ctrl-label"]).ellipsize(gtk::pango::EllipsizeMode::End).build()
+    gtk::Label::builder().label(text).xalign(0.0).css_classes(["ctrl-label"]).wrap(true).wrap_mode(gtk::pango::WrapMode::WordChar).build()
 }
 
 // ---------------------------------------------------------------- groups and rows
