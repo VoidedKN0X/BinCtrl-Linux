@@ -14,7 +14,7 @@ Checked on a PC with the phone's system and made-up data: the pages in German an
 
 ## v1.0.23 (2026-12-30)
 
-a PIN typed while the phone asks for the keyring's password now says "Waiting for the keyring", and BinCtrl opens by itself after the answer. Before, the page could stand still.
+**Fixed:** a PIN typed while the phone asks for the keyring's password now says "Waiting for the keyring", and BinCtrl opens by itself after the answer. Before, the page could stand still.
 
 **Better with large text:** texts that were cut off go on in a second line.
 
@@ -42,13 +42,13 @@ Checked on a PC with the phone's system: the calendar with a stand-in for a fing
 
 ## v1.0.18 (2026-12-29)
 
-Typing with the phone on its side: when the keyboard leaves only a low strip of the window, the page scrolls to the field you type in and keeps the cursor in sight. The tab bar steps aside meanwhile, and on the Sort tab the address does too. With large text, wide buttons show all their words.
+**Better:** Typing with the phone on its side: when the keyboard leaves only a low strip of the window, the page scrolls to the field you type in and keeps the cursor in sight. The tab bar steps aside meanwhile, and on the Sort tab the address does too. With large text, wide buttons show all their words.
 
 Found by testing on a PC with the phone's system, and checked there: typing in windows as low as the keyboard leaves, at normal and twice the text size, all pages upright and sideways, and 100 starts in a row. Checked on a Fairphone 6 with a made-up address on a stand-in server: the update from 1.0.17 with an app PIN and a stand-in for the fingerprint reader, and a wrong PIN. Not tried: a real finger, and turning the phone itself.
 
 ## v1.0.17 (2026-12-28)
 
-The PIN of the app lock is kept more carefully. When the phone's storage is full or its keyring doesn't take a new PIN, BinCtrl says so and your old PIN keeps working. Your PIN also stays when the phone's keyring service, gnome-keyring, is replaced by its successor oo7. With large text, the tile on the You page stays a square. A rare case in which the app wouldn't have opened is gone; it was found by reading the code and never seen in BinCtrl.
+**Better:** The PIN of the app lock is kept more carefully. When the phone's storage is full or its keyring doesn't take a new PIN, BinCtrl says so and your old PIN keeps working. Your PIN also stays when the phone's keyring service, gnome-keyring, is replaced by its successor oo7. With large text, the tile on the You page stays a square. A rare case in which the app wouldn't have opened is gone; it was found by reading the code and never seen in BinCtrl.
 
 Found by testing on a PC with the phone's system, and checked there: a full storage, the change of keyring service, "Forgot PIN?", 100 starts in a row, and all pages at twice the text size, upright and sideways. Checked on a Fairphone 6 with made-up addresses on a stand-in server: the update from 1.0.16 with an app PIN and a stand-in for the fingerprint reader, a wrong PIN, and changing the PIN. Not tried: a real finger.
 
@@ -58,7 +58,7 @@ Leaving Settings while BinCtrl asked for your finger could still turn fingerprin
 
 ## v1.0.15 (2026-12-27)
 
-- A setting that can't be saved, for example because the storage is full, is said instead of being lost without a word.
+**Better:** - A setting that can't be saved, for example because the storage is full, is said instead of being lost without a word.
 - Pages no longer run off the screen with very large text in German and French, and longer descriptions aren't cut off after a few lines.
 - The opening hours of the parks write the days of the week with a capital in English and German: "opens Tuesday 10:00".
 - The dots of a long PIN stay on the screen.
