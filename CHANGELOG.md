@@ -4,6 +4,10 @@ What changed in each release of BinCtrl for Linux, newest first. Every release o
 
 This file follows the release list in the app's AppStream metadata (`data/com.vknxworks.BinCtrl.metainfo.xml`), which is what GNOME Software shows.
 
+## v1.0.22 (2026-12-30)
+
+A drawing (SVG) made so that it never finishes, as the logo of a kind of waste, could keep the processor busy. Such drawings are left out; ordinary ones and photos still show. Checked on a Fairphone 6 with made-up data and a test build of the same code: updated from 1.0.21 with a PIN, a wrong PIN refused, PIN changed, after a restart the old one is refused and the new one opens. On a PC with the phone's system: damaged and endless drawings beside ordinary pictures, and 100 starts with and without a PIN. Not tried: turning the phone itself, a real finger.
+
 ## v1.0.21 (2026-12-30)
 
 A damaged logo could make the app stop responding. It now shows the first letter instead (seen on a PC with the phone's system, not on a phone). On its side, the page for your PIN starts at the top and goes back there after a wrong PIN, so you see "Wrong PIN".
