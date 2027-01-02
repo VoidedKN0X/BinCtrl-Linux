@@ -4,6 +4,12 @@ What changed in each release of BinCtrl for Linux, newest first. Every release o
 
 This file follows the release list in the app's AppStream metadata (`data/com.vknxworks.BinCtrl.metainfo.xml`), which is what GNOME Software shows.
 
+## v1.0.27 (2027-01-02)
+
+**Improved:** With the phone on its side and the keyboard open, a long title takes one line instead of two, and the field you type in stays in sight in a few more cases.
+
+**Under the hood:** the libraries for the connection to the keyring are up to date. When a server sends BinCtrl on to another address, that address is no longer told where it came from. A file that is being saved for the first time at the very moment it is read is no longer taken for a damaged one.
+
 ## v1.0.26 (2026-12-31)
 
 **Fixed: Settings after a restore.** After restoring a backup, the page went on showing the old choices until it was opened again; now it shows the restored ones at once.
