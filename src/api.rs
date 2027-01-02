@@ -78,7 +78,7 @@ pub fn test_base() -> Option<&'static str> {
 pub fn client() -> &'static reqwest::Client {
     static C: OnceLock<reqwest::Client> = OnceLock::new();
     C.get_or_init(|| {
-        let mut b = reqwest::Client::builder().user_agent(USER_AGENT).connect_timeout(Duration::from_secs(15)).timeout(Duration::from_secs(40)).redirect(reqwest::redirect::Policy::limited(3)).gzip(true);
+        let mut b = reqwest::Client::builder().referer(false).user_agent(USER_AGENT).connect_timeout(Duration::from_secs(15)).timeout(Duration::from_secs(40)).redirect(reqwest::redirect::Policy::limited(3)).gzip(true);
         if test_base().is_none() {
             b = b.https_only(true);
         }
